@@ -1,0 +1,50 @@
+{
+  "base": "https://ntizar.github.io/gtfs-espana/",
+  "descripcion": "Red de transporte público de España desde el NAP del MITRAMS. Datos GTFS estáticos servidos como ficheros JSON por red (conjunto).",
+  "redes": {
+    "fichero": "mcp/redes.json",
+    "formato": "{conjunto: {nombre, modo, paradas, rutas, horarios?}}",
+    "uso": "listar y filtrar redes por nombre o modo"
+  },
+  "paradas": {
+    "fichero": "paradas/<conjunto>.json",
+    "formato": "{stop_id: [nombre, lat, lon]}",
+    "uso": "resolver un stop_id a nombre y coordenadas, o listar las paradas de una red"
+  },
+  "horarios": {
+    "fichero": "horarios/<conjunto>.json",
+    "formato": "{stop_id: [[linea, route_type, [laborable, sabado, domingo], ...]]}",
+    "perfil": "[n_servicios, primera_salida, ultima_salida, intervalo_min] o null si no circula",
+    "uso": "horarios de paso por parada en los tres tipos de dia",
+    "nota": "domingo incluye festivos; los servicios de madrugada posteriores a las 30:00 no se incluyen"
+  },
+  "lineas": {
+    "fichero": "lineas/<conjunto>.json",
+    "formato": "{route_id: [nombre_corto, route_type, [stop_id, ...]]}",
+    "uso": "recorrido ordenado de una linea"
+  },
+  "mapa": {
+    "fichero": "stops.pmtiles, lines.pmtiles",
+    "formato": "PMTiles MVT; capas 'stops' y 'lines'",
+    "uso": "visor web y consultas por tesela si se necesita geometria"
+  },
+  "route_type": {
+    "0": "tranvia",
+    "1": "metro",
+    "2": "tren",
+    "3": "autobus",
+    "4": "ferry",
+    "7": "funicular",
+    "200": "autobus larga distancia",
+    "704": "bus lanzadera",
+    "715": "bus a demanda",
+    "900": "tranvia",
+    "-1": "modo no declarado (el feed lo publica como texto)"
+  },
+  "consultas_tipicas": [
+    "¿Qué líneas pasan por la parada X y cada cuánto? → horarios/<red>.json[stop_id]",
+    "¿Dónde está la parada X? → paradas/<red>.json[stop_id]",
+    "¿Por dónde pasa la línea L? → lineas/<red>.json[route_id][2] + paradas/<red>.json",
+    "¿Qué redes de tren hay? → mcp/redes.json filtrado por modo"
+  ]
+}

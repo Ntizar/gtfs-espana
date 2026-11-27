@@ -75,8 +75,14 @@ class Appender:
 
 
 def horarios_feed(z, cid, buscar):
-    """Por parada: lineas que pasan con nº de servicios, primera/última salida e intervalo medio.
-    Se calcula sobre un dia laborable (lun-vie) del calendario GTFS."""
+    """Horarios por parada y por linea, en tres perfiles: laborable, sabado y domingo/festivo.
+
+    Estrategia de memoria: no se guardan listas de tiempos (60 M de filas no caben), solo
+    contador, primera y ultima hora por (parada, linea, perfil); el intervalo se deduce.
+    Salida:
+      horarios/<cid>.json  {parada: [[linea, modo, [perfil0, perfil1, perfil2]], ...]}
+      lineas/<cid>.json    {route_id: [linea, modo, operador, [paradas en orden]]}
+    """
     import collections
     try:
         trips = {}
@@ -85,21 +91,42 @@ def horarios_feed(z, cid, buscar):
             return 0
         for r in iter_csv(z, t):
             trips[r.get("trip_id")] = (r.get("route_id"), r.get("service_id"))
-        act = set()
+
+        # perfil por servicio: 0 laborable, 1 sabado, 2 domingo; los festivos van con el domingo
+        act = {}
         c = buscar(z, "calendar.txt")
         if c:
             for r in iter_csv(z, c):
+                sid = r.get("service_id")
+                # un mismo servicio puede correr varios dias: se marca en TODOS los perfiles
+                perf = []
                 if any(r.get(d) == "1" for d in ("monday", "tuesday", "wednesday", "thursday", "friday")):
-                    act.add(r.get("service_id"))
+                    perf.append(0)
+                if r.get("saturday") == "1":
+                    perf.append(1)
+                if r.get("sunday") == "1":
+                    perf.append(2)
+                if perf:
+                    act[sid] = perf
         cd = buscar(z, "calendar_dates.txt")
         if cd:
             for r in iter_csv(z, cd):
-                if r.get("exception_type") == "2":
-                    act.discard(r.get("service_id"))
-                elif r.get("exception_type") == "1":
-                    act.add(r.get("service_id"))
-        if not act:
-            act = set(x[1] for x in trips.values())
+                sid, tip = r.get("service_id"), r.get("exception_type")
+                try:
+                    import datetime
+                    f = datetime.date(int(r["date"][:4]), int(r["date"][4:6]), int(r["date"][6:8]))
+                    wd = f.weekday()
+                except Exception:
+                    wd = 0
+                if tip == "1":
+                    act[sid] = [2] if wd >= 6 else [0]
+                # type 2 quita el servicio solo en esa fecha (un festivo suelto): no se aplica
+                # al perfil tipico, o cualquier dia eliminado vaciaria el perfil entero
+        # servicios que no declaran ningun dia ni aparecen en calendar_dates: se consideran diarios
+        for sid in set(x[1] for x in trips.values() if x[1]):
+            if sid not in act:
+                act[sid] = [0, 1, 2]
+
         rutas = {}
         rr = buscar(z, "routes.txt")
         if rr:
@@ -109,9 +136,7 @@ def horarios_feed(z, cid, buscar):
                 except (TypeError, ValueError):
                     rt = -1  # algunos feeds publican el modo como texto ("TransporteAereo")
                 rutas[r.get("route_id")] = ((r.get("route_short_name") or r.get("route_long_name") or "")[:16], rt)
-        st = buscar(z, "stop_times.txt")
-        if not st:
-            return 0
+
         def h2m(x):
             try:
                 q = x.split(":")
@@ -132,66 +157,106 @@ def horarios_feed(z, cid, buscar):
                 if tid and a is not None and b is not None and b > a and hw > 0:
                     freqs.setdefault(tid, []).append((a, b, hw))
 
-        acc = collections.defaultdict(lambda: collections.defaultdict(list))
-        facc = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 9999, -1]))
+        # [n, min, max] por (parada, linea, perfil)
+        acc = collections.defaultdict(dict)
+
+        def marca(sid, rid, perfil, a, b, n=1):
+            cel = acc[sid].get(rid)
+            if cel is None:
+                cel = [[0, 9999, -1], [0, 9999, -1], [0, 9999, -1]]
+                acc[sid][rid] = cel
+            p = cel[perfil]
+            p[0] += n
+            if a < p[1]:
+                p[1] = a
+            if b > p[2]:
+                p[2] = b
+
+        st = buscar(z, "stop_times.txt")
+        if not st:
+            return 0
+        # paradas en orden de la linea: se conserva el trip mas largo de cada ruta
+        orden = {}
+        trip_actual, trip_paradas = None, []
         for r in iter_csv(z, st):
-            tr = trips.get(r.get("trip_id"))
-            if not tr or tr[1] not in act:
+            tid = r.get("trip_id")
+            if tid != trip_actual:
+                if trip_actual and trip_paradas:
+                    tr = trips.get(trip_actual)
+                    if tr and len(trip_paradas) > len(orden.get(tr[0], (0, []))[1]):
+                        orden[tr[0]] = (1, trip_paradas)
+                trip_actual, trip_paradas = tid, []
+            sid_st = r.get("stop_id")
+            if sid_st:
+                trip_paradas.append(sid_st)
+            tr = trips.get(tid)
+            if not tr:
+                continue
+            perfiles = act.get(tr[1])
+            if not perfiles:
+                continue
+            if tid in freqs:
+                for a, b, hw in freqs[tid]:
+                    for pf in perfiles:
+                        marca(sid_st, tr[0], pf, a, b, max(1, (b - a) // hw))
                 continue
             hh = r.get("departure_time") or r.get("arrival_time")
-            if not hh or hh.count(":") != 2:
+            if not hh:
                 continue
-            try:
-                partes = hh.split(":")
-                h, m = int(partes[0]), int(partes[1])
-            except (ValueError, IndexError):
+            mm = h2m(hh)
+            if mm is None or mm >= 1800:  # servicios de madrugada del dia siguiente
                 continue
-            mins = h * 60 + m
-            if mins >= 1800:  # servicios de madrugada del dia siguiente
-                continue
-            sid_st = r.get("stop_id")
-            if r.get("trip_id") in freqs:
-                fe = facc[sid_st][tr[0]]
-                for a, b, hw in freqs[r.get("trip_id")]:
-                    fe[0] += max(1, (b - a) // hw)
-                    fe[1] = min(fe[1], a)
-                    if b > fe[2]:
-                        fe[2] = b
-            else:
-                acc[sid_st][tr[0]].append(mins)
+            for pf in perfiles:
+                marca(sid_st, tr[0], pf, mm, mm)
+        if trip_actual and trip_paradas:
+            tr = trips.get(trip_actual)
+            if tr and len(trip_paradas) > len(orden.get(tr[0], (0, []))[1]):
+                orden[tr[0]] = (1, trip_paradas)
 
         def fmt(x):
             return "%02d:%02d" % (x // 60, x % 60)
 
-        out = {}
-        claves = set(acc) | set(facc)
-        for sid in claves:
-            porruta = acc.get(sid, {})
-            fr = facc.get(sid, {})
+        salida = {}
+        for sid, porruta in acc.items():
             lst = []
-            for rid, times in porruta.items():
-                times.sort()
-                n = len(times)
-                ini, fin = times[0], times[-1]
-                iv = int(round((fin - ini) / (n - 1))) if n > 1 else 0
-                sh, modo = rutas.get(rid, ("", 3))
-                lst.append([sh, n, fmt(ini), fmt(fin), iv, modo])
-            for rid, (nf, a, b) in fr.items():
-                if b < 0:
-                    continue
-                sh, modo = rutas.get(rid, ("", 3))
-                iv = int(round((b - a) / max(1, nf)))
-                lst.append([sh, nf, fmt(a), fmt(b), iv, modo])
-            lst.sort(key=lambda x: -x[1])
-            out[sid] = lst[:8]
+            for rid, cel in porruta.items():
+                perfiles = []
+                for (n, mn, mx) in cel:
+                    if n == 0 or mx < 0:
+                        perfiles.append(None)
+                    else:
+                        iv = int(round((mx - mn) / (n - 1))) if n > 1 else 0
+                        perfiles.append([n, fmt(mn), fmt(mx), iv])
+                if any(p for p in perfiles):
+                    sh, modo = rutas.get(rid, ("", 3))
+                    lst.append([sh, modo, perfiles])
+            if lst:
+                lst.sort(key=lambda x: -(x[2][0][0] if x[2][0] else 0))
+                salida[sid] = lst[:10]
+
         d = os.path.join(os.path.dirname(D), "horarios")
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "%s.json" % cid), "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-        return len(out)
+            json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
+
+        # indice inverso: linea -> paradas en orden
+        d2 = os.path.join(os.path.dirname(D), "lineas")
+        os.makedirs(d2, exist_ok=True)
+        idx = {}
+        for rid, (_, paradas) in orden.items():
+            if not paradas:
+                continue
+            sh, modo = rutas.get(rid, ("", 3))
+            idx[rid[:40]] = [sh, modo, paradas[:400]]
+        with open(os.path.join(d2, "%s.json" % cid), "w", encoding="utf-8") as f:
+            json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+        return len(salida)
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print("  horarios fallo:", e, file=sys.stderr)
         return 0
+
 
 def procesar(zip_path, meta):
     z = zipfile.ZipFile(zip_path)

@@ -1,11 +1,26 @@
 # GTFS España · visor del NAP
 
 Demo de visualización de **toda la red de transporte público de España** publicada en el
-Punto de Acceso Nacional (NAP) del Ministerio de Transportes: 169 feeds GTFS, 235.317 paradas
+Punto de Acceso Nacional (NAP) del Ministerio de Transportes: 169 feeds GTFS, 207.943 paradas
 y 31.970 rutas, servidos como teselas vectoriales desde GitHub Pages.
 
 **Datos:** [nap.transportes.gob.es](https://nap.transportes.gob.es) · Licencia de Datos Abiertos
 MITRAMS. Cada operador conserva la titularidad de sus datos.
+
+## Estructura de datos (pensada para un MCP)
+
+Todo es estático y consultable por red, sin backend:
+
+```
+mcp/redes.json        {conjunto: {nombre, modo, paradas, rutas}}          15 KB
+paradas/<cid>.json    {stop_id: [nombre, lat, lon]}                     12 MB
+horarios/<cid>.json   {stop_id: [[linea, modo, [lab, sab, dom]], ...]}  28 MB
+lineas/<cid>.json     {route_id: [linea, modo, [stop_id, ...]]}          5 MB
+```
+
+Cada perfil de día es `[n_servicios, primera, ultima, intervalo_min]` o `null` si no circula.
+Con eso un MCP puede responder sin base de datos: buscar parada → horarios; buscar línea →
+recorrido; filtrar por red, modo u operador.
 
 ## Empresas, modos y horarios
 

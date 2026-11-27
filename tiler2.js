@@ -110,7 +110,7 @@ async function lines() {
   for await (const line of rl) {
     if (first) { first = false; continue; }
     const p = csvLine(line);
-    rutas.set(p[5] + ":" + p[0], { tipo: p[3], color: p[4], short: p[1], op: p[7] || "" });
+    rutas.set(p[5] + ":" + p[0], { tipo: p[3], color: p[4], short: p[1], op: p[7] || "", rid: p[0] });
   }
   const s2r = new Map();
   rl = readline.createInterface({ input: fs.createReadStream(path.join(D, "route_shapes.csv")), crlfDelay: Infinity });
@@ -138,7 +138,8 @@ async function lines() {
       const cid = g.properties.conjunto, sid = g.properties.shape_id;
       const rid = s2r.get(cid + ":" + sid);
       const meta = rid ? rutas.get(cid + ":" + rid) : null;
-      const props = { tipo: meta ? meta.tipo : "", color: meta ? meta.color : "", short: meta ? meta.short : "", op: meta ? meta.op : "" };
+      const props = { tipo: meta ? meta.tipo : "", color: meta ? meta.color : "", short: meta ? meta.short : "",
+        op: meta ? meta.op : "", cid: cid, rid: meta ? meta.rid : "" };
 
       const proj = c.map(([lon, lat]) => lonLatToTile(lon, lat, z));
       let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;

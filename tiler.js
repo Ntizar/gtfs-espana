@@ -8,7 +8,8 @@ const vtpbf = require("vt-pbf");
 const D = path.join(__dirname, "data", "csv");
 const OUT = path.join(__dirname, "tiles");
 const ZMIN = 4, ZMAX = 14, EXT = 4096;
-const CELL = 64, NC = 64;
+const CELL = 64, NC = 64; // 4.096 celdas (8 px)
+const CELL_BAJO = 128, NC_BAJO = 32; // a z<=8, celdas de 16 px: 4x menos puntos que pintar
 const AGG_HASTA = 11;
 
 // Parser CSV mínimo (comillas dobles, comas y saltos dentro de campo)
@@ -71,7 +72,8 @@ async function stops() {
       let ck, val;
       if (z <= AGG_HASTA) {
         const px = Math.floor((fx - tx) * EXT), py = Math.floor((fy - ty) * EXT);
-        ck = Math.floor(py / CELL) * NC + Math.floor(px / CELL);
+        const cell = z <= 8 ? CELL_BAJO : CELL, nc = z <= 8 ? NC_BAJO : NC;
+        ck = Math.floor(py / cell) * nc + Math.floor(px / cell);
         val = m.get(ck);
         if (!val) { val = { n: 0, tipos: {} }; m.set(ck, val); }
       } else {
@@ -89,7 +91,8 @@ async function stops() {
       for (const [ck, v] of m) {
         const tipo = Object.entries(v.tipos).sort((a, b) => b[1] - a[1])[0][0];
         if (z <= AGG_HASTA) {
-          const x = (ck % NC) * CELL + CELL / 2, y = Math.floor(ck / NC) * CELL + CELL / 2;
+          const cell = z <= 8 ? CELL_BAJO : CELL, nc = z <= 8 ? NC_BAJO : NC;
+          const x = (ck % nc) * cell + cell / 2, y = Math.floor(ck / nc) * cell + cell / 2;
           feats.push({ geometry: [[x, y]], tags: { n: v.n, tipo }, type: 1 });
         } else {
           const [fx, fy] = lonLatToTile(v.f.lon, v.f.lat, z);

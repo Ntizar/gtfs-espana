@@ -7,6 +7,22 @@ y 31.970 rutas, servidos como teselas vectoriales desde GitHub Pages.
 **Datos:** [nap.transportes.gob.es](https://nap.transportes.gob.es) · Licencia de Datos Abiertos
 MITRAMS. Cada operador conserva la titularidad de sus datos.
 
+## Empresas, modos y horarios
+
+- **Empresas**: 129 operadores extraídos de `agency.txt`, con selector en el panel que filtra
+  líneas y paradas a la vez.
+- **Modos**: las líneas se reparten en tres capas según `route_type` — autobús abajo, ferry y
+  ferrocarril (tren, metro, tranvía, funicular) encima y más gruesos — para que 11.253 líneas de
+  bus no sepulten a las 70 de tren y 51 de metro. Leyenda con el conteo real de cada modo.
+- **Horarios**: al hacer clic en una parada se carga `horarios/<conjunto>.json` (unos KB, no un
+  JSON de 40 MB) y se muestra, por línea, frecuencia, primera y última salida y número de
+  servicios en día laborable. Se calculan de `stop_times.txt` + `calendar.txt` y, cuando el feed
+  usa plantillas (`frequencies.txt`, caso del Metro de Madrid), del intervalo declarado.
+
+Límites conocidos: solo día laborable (sin sábados, domingos ni festivos), 167 de los 169 feeds
+tienen `stop_times` utilizable, y los tiempos se recortan a las 30:00 (los servicios de madrugada
+del día siguiente no entran).
+
 ## Qué demuestra
 
 - Servir cientos de miles de puntos y decenas de miles de líneas **sin servidor ni base de datos**:

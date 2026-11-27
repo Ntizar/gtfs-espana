@@ -145,11 +145,27 @@ function dibujar() {
     map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
   });
 
-  map.on("click", "stops", e => {
+  map.on("click", "stops", async e => {
     const p = e.features[0].properties;
-    const txt = p.nombre ? `<b>${p.nombre}</b><br>${p.tipo}${p.op ? " · " + p.op : ""}`
-                         : `<b>${p.n}</b> paradas (${p.tipo})`;
-    new maplibregl.Popup({ closeButton: false, offset: 8 }).setLngLat(e.lngLat).setHTML(txt).addTo(map);
+    const base = p.nombre ? `<b>${p.nombre}</b><br><span style="color:#93a3c4">${p.tipo}${p.op ? " · " + p.op : ""}</span>`
+                          : `<b>${p.n}</b> paradas (${p.tipo})`;
+    const pop = new maplibregl.Popup({ closeButton: false, offset: 8, maxWidth: "340px" })
+      .setLngLat(e.lngLat).setHTML(base + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">cargando horarios…</div>').addTo(map);
+    if (!p.cid || !p.id) return;
+    try {
+      const h = await horariosDe(p.cid);
+      const lst = h[p.id] || [];
+      if (!lst.length) { pop.setHTML(base + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">sin horario en día laborable</div>'); return; }
+      const filas = lst.map(([sh, n, ini, fin, iv, modo]) => {
+        const m = MODOS[String(modo)] || { n: "Otros", c: "#94a3b8" };
+        const frec = n >= 4 ? (iv < 60 ? `cada ${iv} min` : `cada ${Math.round(iv / 60)} h`) : `${n} servicio${n > 1 ? "s" : ""}/día`;
+        return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${sh || "—"}</b></td>
+                <td style="padding:2px 8px 2px 0;color:#c8d5ee">${frec}</td>
+                <td style="color:#93a3c4;font-variant-numeric:tabular-nums">${ini}–${fin}</td></tr>`;
+      }).join("");
+      pop.setHTML(base + `<table style="margin-top:6px;font-size:11.5px;border-collapse:collapse">${filas}</table>
+        <div style="color:#6f7f9f;font-size:10px;margin-top:5px">día laborable · ${lst.length} línea${lst.length > 1 ? "s" : ""}</div>`);
+    } catch (err) { pop.setHTML(base + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">horarios no disponibles</div>'); }
   });
   map.on("mouseenter", "stops", () => map.getCanvas().style.cursor = "pointer");
   map.on("mouseleave", "stops", () => map.getCanvas().style.cursor = "");
@@ -163,6 +179,11 @@ map.on("load", dibujar);
 setTimeout(dibujar, 6000);
 map.on("idle", dibujar);
 
+const cacheHor = {};
+async function horariosDe(cid) {
+  if (!cacheHor[cid]) cacheHor[cid] = (await fetch(`horarios/${cid}.json`)).json();
+  return cacheHor[cid];
+}
 function popupLinea(e) {
   const p = e.features[0].properties;
   const m = MODOS[p.tipo] || { n: "Otros", c: "#94a3b8" };

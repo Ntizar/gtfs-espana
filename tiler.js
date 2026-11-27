@@ -57,7 +57,7 @@ async function stops() {
     if (p.length < 6) continue;
     const lat = +p[2], lon = +p[3];
     if (!isFinite(lat) || !isFinite(lon)) continue;
-    filas.push({ lon, lat, nombre: p[1], tipo: p[5], operador: p[6] || "" });
+    filas.push({ lon, lat, nombre: p[1], tipo: p[5], operador: p[6] || "", id: p[0], cid: p[4] });
   }
   console.log("paradas leidas", filas.length);
 
@@ -97,7 +97,7 @@ async function stops() {
         } else {
           const [fx, fy] = lonLatToTile(v.f.lon, v.f.lat, z);
           feats.push({ geometry: [[Math.round((fx - tx) * EXT), Math.round((fy - ty) * EXT)]],
-            tags: { n: v.n, tipo, nombre: v.f.nombre, op: v.f.operador }, type: 1 });
+            tags: { n: v.n, tipo, nombre: v.f.nombre, op: v.f.operador, id: v.f.id, cid: v.f.cid }, type: 1 });
         }
       }
       const buf = vtpbf.fromGeojsonVt({ stops: { features: feats } }, { extent: EXT, version: 2 });

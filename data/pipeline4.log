@@ -1,0 +1,108 @@
+pendientes 167 de 169
+  horarios paradas=8252
+[1/167] ALSA autobuses 6.9MB paradas=11111 rutas=1763 shape_pts=0 t=5s
+  horarios paradas=692
+[2/167] Alavabus 1.9MB paradas=698 rutas=53 shape_pts=144282 t=6s
+  horarios paradas=26
+[3/167] Ancebus 0.0MB paradas=26 rutas=2 shape_pts=0 t=7s
+  horarios paradas=61
+[4/167] Arroyobus 0.1MB paradas=67 rutas=4 shape_pts=8150 t=7s
+  horarios paradas=36
+[5/167] Autobus Madrid-Aranda de Duero-Burgo de Osma 0.0MB paradas=36 rutas=4 shape_pts=0 t=8s
+  horarios paradas=67
+[6/167] Autobuses Cinco Villas 0.0MB paradas=67 rutas=19 shape_pts=334 t=8s
+  horarios paradas=374
+[7/167] Autobuses Empresa Casas 0.4MB paradas=374 rutas=24 shape_pts=33632 t=9s
+  horarios paradas=63
+[8/167] Autobuses Junta de Extremadura 0.1MB paradas=520 rutas=184 shape_pts=0 t=10s
+  horarios paradas=87
+[9/167] Autobuses La Unión (ALU) 0.0MB paradas=106 rutas=11 shape_pts=1221 t=10s
+  horarios paradas=0
+[10/167] Autobuses Samar 0.1MB paradas=0 rutas=108 shape_pts=0 t=11s
+  horarios paradas=944
+[11/167] Autobuses Sarbus – La Vallesana 1.2MB paradas=944 rutas=58 shape_pts=101320 t=12s
+  horarios paradas=107
+[12/167] Autobuses TCC Barcelona 0.1MB paradas=107 rutas=8 shape_pts=4454 t=13s
+  horarios paradas=0
+[13/167] Autobuses Urbanos Dos Hermanas 0.0MB paradas=151 rutas=6 shape_pts=0 t=13s
+  horarios paradas=242
+[14/167] Autobuses Urbanos de AISA. Ciudad Real y Sese 0.3MB paradas=242 rutas=8 shape_pts=0 t=14s
+  horarios paradas=8
+[15/167] Autobuses Vega de Tirados 0.0MB paradas=8 rutas=1 shape_pts=0 t=14s
+  horarios paradas=27296
+[16/167] Autobuses Xunta de Galicia 142.9MB paradas=27357 rutas=7643 shape_pts=8312040 t=64s
+  horarios paradas=1642
+[17/167] Autobuses del Gobierno de Aragón 16.4MB paradas=1642 rutas=355 shape_pts=1117244 t=70s
+  horarios paradas=61
+[18/167] Autobuses del Área de la Serranía de Albarrac 1.2MB paradas=61 rutas=15 shape_pts=121859 t=71s
+  horarios paradas=37
+[19/167] Autobuses del Área del campo de Belchite con  0.7MB paradas=37 rutas=7 shape_pts=69783 t=72s
+  horarios paradas=6037
+[20/167] Autobuses interurbanos de la Comunidad de Mad 70.2MB paradas=8409 rutas=354 shape_pts=2424709 t=92s
+  horarios paradas=655
+[21/167] Autobuses urbanos de Alicante 1.6MB paradas=655 rutas=28 shape_pts=17879 t=94s
+  horarios paradas=97
+[22/167] Autobuses urbanos de San Vicente del Raspeig 0.1MB paradas=100 rutas=3 shape_pts=3323 t=94s
+  horarios paradas=27965
+[23/167] Autobuses y trenes en Cataluña (versión compl 90.0MB paradas=41048 rutas=2452 shape_pts=5916560 t=135s
+  horarios paradas=18028
+[24/167] Autobuses y trenes en Cataluña (versión simpl 56.0MB paradas=27817 rutas=1612 shape_pts=3366056 t=161s
+  horarios paradas=250
+[25/167] Autobusos de Lleida 0.4MB paradas=250 rutas=14 shape_pts=16698 t=162s
+  horarios paradas=563
+[26/167] Autobús Comarca de Pamplona 17.8MB paradas=563 rutas=54 shape_pts=35062 t=169s
+  horarios paradas=6421
+[27/167] Autobús Principado de Asturias 6.2MB paradas=6421 rutas=615 shape_pts=837308 t=175s
+  horarios paradas=553
+[28/167] Autobús de la isla de Ibiza 0.8MB paradas=592 rutas=31 shape_pts=40862 t=176s
+  horarios paradas=223
+[29/167] Autobús de la isla de Menorca 0.1MB paradas=223 rutas=36 shape_pts=0 t=176s
+  horarios paradas=22
+[30/167] Autobús en Cantabria 0.3MB paradas=936 rutas=65 shape_pts=0 t=177s
+  horarios paradas=2891
+[31/167] Autobús interurbano Comunidad Valenciana 15.5MB paradas=5363 rutas=302 shape_pts=778677 t=181s
+  horarios paradas=9168
+[32/167] Autobús interurbano de Cataluña 23.0MB paradas=9168 rutas=934 shape_pts=2260088 t=192s
+  horarios paradas=125
+[33/167] Autobús interurbano de Navarra 5.8MB paradas=226 rutas=30 shape_pts=321341 t=194s
+  horarios paradas=3908
+[34/167] Autobús interurbano de Tenerife 21.9MB paradas=0 rutas=183 shape_pts=782751 t=203s
+  horarios paradas=3332
+[35/167] Autobús metropolitano Barcelona 7.7MB paradas=4972 rutas=140 shape_pts=179966 t=208s
+  horarios paradas=32
+[36/167] Autobús urbano de Aranda de Duero 0.1MB paradas=38 rutas=3 shape_pts=1928 t=208s
+  horarios paradas=470
+[37/167] Autobús urbano de Burgos 1.0MB paradas=470 rutas=29 shape_pts=19968 t=210s
+  horarios paradas=271
+[38/167] Autobús urbano de Castellón de la Plana 7.8MB paradas=271 rutas=21 shape_pts=11299 t=214s
+  horarios paradas=236
+[39/167] Autobús urbano de Cáceres 1.6MB paradas=237 rutas=43 shape_pts=12579 t=216s
+  horarios paradas=725
+[40/167] Autobús urbano de Córdoba 3.0MB paradas=725 rutas=34 shape_pts=42362 t=218s
+  horarios paradas=62
+[41/167] Autobús urbano de Fuengirola 0.0MB paradas=103 rutas=5 shape_pts=602 t=218s
+  horarios paradas=231
+[42/167] Autobús urbano de Girona 0.5MB paradas=251 rutas=8 shape_pts=24467 t=219s
+  horarios paradas=549
+[43/167] Autobús urbano de Granada 3.0MB paradas=692 rutas=34 shape_pts=35959 t=221s
+  horarios paradas=65
+[44/167] Autobús urbano de Huesca 0.0MB paradas=68 rutas=4 shape_pts=0 t=222s
+  horarios paradas=771
+[45/167] Autobús urbano de Las Palmas de Gran Canaria 1.1MB paradas=0 rutas=46 shape_pts=20564 t=223s
+  horarios paradas=4840
+[46/167] Autobús urbano de Madrid 16.8MB paradas=4934 rutas=238 shape_pts=194925 t=237s
+  horarios paradas=4840
+[47/167] Autobús urbano de Madrid (CRTM) 20.3MB paradas=4934 rutas=239 shape_pts=196224 t=245s
+  horarios paradas=153
+[48/167] Autobús urbano de Mataró 0.2MB paradas=153 rutas=18 shape_pts=7382 t=246s
+  horarios paradas=1119
+[49/167] Autobús urbano de Málaga 4.5MB paradas=1119 rutas=48 shape_pts=41587 t=249s
+  horarios paradas=627
+[50/167] Autobús urbano de Ourense 1.5MB paradas=627 rutas=236 shape_pts=88331 t=251s
+  horarios paradas=60
+[51/167] Autobús urbano de Palma de Mallorca 0.5MB paradas=881 rutas=42 shape_pts=48979 t=252s
+  horarios paradas=31
+[52/167] Autobús urbano de Pinto 0.0MB paradas=59 rutas=2 shape_pts=2503 t=252s
+  horarios paradas=82
+[53/167] Autobús urbano de Soria 0.0MB paradas=82 rutas=7 shape_pts=0 t=253s
+FIN

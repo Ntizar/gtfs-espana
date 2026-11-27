@@ -74,6 +74,122 @@ class Appender:
         self.f.close()
 
 
+def horarios_feed(z, cid, buscar):
+    """Por parada: lineas que pasan con nº de servicios, primera/última salida e intervalo medio.
+    Se calcula sobre un dia laborable (lun-vie) del calendario GTFS."""
+    import collections
+    try:
+        trips = {}
+        t = buscar(z, "trips.txt")
+        if not t:
+            return 0
+        for r in iter_csv(z, t):
+            trips[r.get("trip_id")] = (r.get("route_id"), r.get("service_id"))
+        act = set()
+        c = buscar(z, "calendar.txt")
+        if c:
+            for r in iter_csv(z, c):
+                if any(r.get(d) == "1" for d in ("monday", "tuesday", "wednesday", "thursday", "friday")):
+                    act.add(r.get("service_id"))
+        cd = buscar(z, "calendar_dates.txt")
+        if cd:
+            for r in iter_csv(z, cd):
+                if r.get("exception_type") == "2":
+                    act.discard(r.get("service_id"))
+                elif r.get("exception_type") == "1":
+                    act.add(r.get("service_id"))
+        if not act:
+            act = set(x[1] for x in trips.values())
+        rutas = {}
+        rr = buscar(z, "routes.txt")
+        if rr:
+            for r in iter_csv(z, rr):
+                rutas[r.get("route_id")] = ((r.get("route_short_name") or r.get("route_long_name") or "")[:16],
+                                            int(r.get("route_type") or 3))
+        st = buscar(z, "stop_times.txt")
+        if not st:
+            return 0
+        def h2m(x):
+            try:
+                q = x.split(":")
+                return int(q[0]) * 60 + int(q[1])
+            except (ValueError, IndexError, AttributeError):
+                return None
+
+        freqs = {}
+        ff = buscar(z, "frequencies.txt")
+        if ff:
+            for r in iter_csv(z, ff):
+                tid = r.get("trip_id")
+                a, b = h2m(r.get("start_time", "")), h2m(r.get("end_time", ""))
+                try:
+                    hw = int(r.get("headway_secs") or 0) // 60
+                except ValueError:
+                    hw = 0
+                if tid and a is not None and b is not None and b > a and hw > 0:
+                    freqs.setdefault(tid, []).append((a, b, hw))
+
+        acc = collections.defaultdict(lambda: collections.defaultdict(list))
+        facc = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 9999, -1]))
+        for r in iter_csv(z, st):
+            tr = trips.get(r.get("trip_id"))
+            if not tr or tr[1] not in act:
+                continue
+            hh = r.get("departure_time") or r.get("arrival_time")
+            if not hh or hh.count(":") != 2:
+                continue
+            try:
+                partes = hh.split(":")
+                h, m = int(partes[0]), int(partes[1])
+            except (ValueError, IndexError):
+                continue
+            mins = h * 60 + m
+            if mins >= 1800:  # servicios de madrugada del dia siguiente
+                continue
+            sid_st = r.get("stop_id")
+            if r.get("trip_id") in freqs:
+                fe = facc[sid_st][tr[0]]
+                for a, b, hw in freqs[r.get("trip_id")]:
+                    fe[0] += max(1, (b - a) // hw)
+                    fe[1] = min(fe[1], a)
+                    if b > fe[2]:
+                        fe[2] = b
+            else:
+                acc[sid_st][tr[0]].append(mins)
+
+        def fmt(x):
+            return "%02d:%02d" % (x // 60, x % 60)
+
+        out = {}
+        claves = set(acc) | set(facc)
+        for sid in claves:
+            porruta = acc.get(sid, {})
+            fr = facc.get(sid, {})
+            lst = []
+            for rid, times in porruta.items():
+                times.sort()
+                n = len(times)
+                ini, fin = times[0], times[-1]
+                iv = int(round((fin - ini) / (n - 1))) if n > 1 else 0
+                sh, modo = rutas.get(rid, ("", 3))
+                lst.append([sh, n, fmt(ini), fmt(fin), iv, modo])
+            for rid, (nf, a, b) in fr.items():
+                if b < 0:
+                    continue
+                sh, modo = rutas.get(rid, ("", 3))
+                iv = int(round((b - a) / max(1, nf)))
+                lst.append([sh, nf, fmt(a), fmt(b), iv, modo])
+            lst.sort(key=lambda x: -x[1])
+            out[sid] = lst[:8]
+        d = os.path.join(os.path.dirname(D), "horarios")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "%s.json" % cid), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        return len(out)
+    except Exception as e:
+        print("  horarios fallo:", e, file=sys.stderr)
+        return 0
+
 def procesar(zip_path, meta):
     z = zipfile.ZipFile(zip_path)
     cid, nom, tipo = meta["conjunto"], meta["nombre"], meta["tipo"]
@@ -117,6 +233,9 @@ def procesar(zip_path, meta):
             vistos.add((rid, sid))
             rs.write({"route_id": rid[:40], "shape_id": sid[:40], "conjunto": cid})
     rs.close()
+
+    nh = horarios_feed(z, cid, buscar)
+    print(f"  horarios paradas={nh}", file=sys.stderr)
 
     # shapes: streaming agrupado por shape_id (GTFS los trae ordenados). Sin sort externo.
     nsh = 0

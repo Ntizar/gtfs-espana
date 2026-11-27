@@ -33,12 +33,21 @@
   #home{position:absolute;top:12px;right:12px;z-index:5;background:var(--panel);border:1px solid var(--line);color:var(--txt);
     border-radius:11px;padding:9px 13px;font-size:13px;cursor:pointer;backdrop-filter:blur(10px)}
   #home:hover{border-color:var(--acc)}
+  #plegar{display:none;position:absolute;top:12px;right:96px;z-index:6;background:var(--panel);border:1px solid var(--line);
+    color:var(--txt);border-radius:11px;padding:9px 12px;font-size:14px;cursor:pointer;backdrop-filter:blur(10px)}
+  #panel.oculto{display:none}
   .maplibregl-popup{z-index:9}
   .maplibregl-popup-content{background:#0d1324;color:var(--txt);border:1px solid var(--line);border-radius:10px;font:12px/1.5 system-ui;padding:9px 12px;max-width:260px}
   .maplibregl-popup-tip{border-top-color:#0d1324!important;border-bottom-color:#0d1324!important}
   .maplibregl-ctrl-attrib{background:rgba(11,16,32,.75)!important;color:#8fa0c0!important;font-size:10px}
   .maplibregl-ctrl-attrib a{color:#b9c7e2!important}
-  @media(max-width:640px){#panel{width:calc(100% - 24px);max-height:52%}#hud{display:none}}
+  @media(max-width:640px){
+    #panel{width:calc(100% - 24px);max-height:46%}
+    #hud{display:none}
+    #plegar{display:block}
+    #home{right:12px;padding:9px 11px}
+    .maplibregl-popup-content{max-width:calc(100vw - 60px)!important}
+  }
 </style>
 </head>
 <body>
@@ -55,6 +64,7 @@
   <select id="op"><option value="">Todas</option></select>
 </div>
 <button id="home">España</button>
+<button id="plegar" aria-label="Panel">☰</button>
 <div id="hud">zoom <b id="hz">—</b> · tiles <b id="ht">0</b> · <b id="hk">0</b> KB · <b id="hf">—</b> fps · heap <b id="hm">—</b> MB</div>
 
 <script src="vendor/maplibre-gl.js"></script>
@@ -153,9 +163,31 @@ function dibujar() {
                          : `<b>${p.n}</b> paradas (${p.tipo})`;
     const pop = new maplibregl.Popup({ closeButton: false, offset: 8, maxWidth: "360px" })
       .setLngLat(e.lngLat).setHTML(cab + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">cargando horarios…</div>').addTo(map);
-    if (!p.cid || !p.id) return;
+    if (!p.cid || !p.id) {
+      const el0 = document.createElement("div");
+      el0.onclick = ev => ev.stopPropagation();
+      el0.innerHTML = cab + `<div style="color:#93a3c4;font-size:11.5px;margin-top:6px">
+        ${p.n ? p.n + " paradas agrupadas en esta zona." : "Parada agrupada."} Acerca el zoom para ver líneas y horarios.</div>
+        <button style="margin-top:8px;padding:6px 10px;border-radius:7px;border:1px solid #f59e0b;background:#f59e0b;color:#101020;font-size:11.5px;font-weight:600;cursor:pointer">Acercar aquí</button>`;
+      el0.querySelector("button").onclick = ev => {
+        ev.stopPropagation();
+        map.flyTo({ center: e.lngLat, zoom: Math.max(15, map.getZoom() + 3) });
+        pop.remove();
+      };
+      pop.setDOMContent(el0);
+      return;
+    }
     let lineas = [];
-    try { lineas = (await horariosDe(p.cid))[p.id] || []; } catch { lineas = []; }
+    try {
+      lineas = await Promise.race([
+        horariosDe(p.cid).then(h => h[p.id] || []),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000))
+      ]);
+    } catch (err) { lineas = null; }
+    if (lineas === null) {
+      pop.setHTML(cab + '<div style="color:#e08a8a;font-size:11px;margin-top:4px">no se pudieron cargar los horarios (red)</div>');
+      return;
+    }
     if (!lineas.length) { pop.setHTML(cab + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">sin horario publicado</div>'); return; }
 
     const DIAS = ["Laborable", "Sábado", "Domingo y festivos"];
@@ -289,6 +321,7 @@ function actualizarHud() {
   document.getElementById("tot").innerHTML = feats.toLocaleString("es-ES") + "<span>marcas en pantalla</span>";
 }
 setInterval(actualizarHud, 1000);
+document.getElementById("plegar").onclick = () => document.getElementById("panel").classList.toggle("oculto");
 document.getElementById("home").onclick = () => map.fitBounds([[-9.9, 35.2], [4.7, 44.0]], { duration: 700 });
 
 Promise.all([

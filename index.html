@@ -166,7 +166,7 @@ function dibujar() {
         if (!v) return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${sh || "—"}</b></td>
           <td colspan="2" style="color:#5d6b88;font-size:11px">no circula</td></tr>`;
         const [n, ini, fin, iv] = v;
-        const frec = (n >= 4 && iv > 0) ? (iv < 60 ? `cada ${iv} min` : `cada ${Math.round(iv / 60)} h`) : `${n} servicio${n > 1 ? "s" : ""}`;
+        const frec = n >= 4 ? (iv > 0 ? (iv < 60 ? `cada ${iv} min` : `cada ${Math.round(iv / 60)} h`) : "muy frecuente") : `${n} servicio${n > 1 ? "s" : ""}`;
         return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${sh || "—"}</b></td>
           <td style="padding:2px 8px 2px 0;color:#c8d5ee">${frec}</td>
           <td style="color:#93a3c4;font-variant-numeric:tabular-nums">${ini}–${fin}</td></tr>`;

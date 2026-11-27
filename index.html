@@ -6,23 +6,24 @@
 <title>GTFS España · NAP</title>
 <link href="vendor/maplibre-gl.css" rel="stylesheet" />
 <style>
-  :root{--bg:#0b1020;--panel:rgba(13,19,36,.92);--line:rgba(255,255,255,.10);--txt:#e8eefc;--dim:#93a3c4;--acc:#f59e0b}
+  :root{--bg:#0b1020;--panel:rgba(13,19,36,.94);--line:rgba(255,255,255,.10);--txt:#e8eefc;--dim:#93a3c4;--acc:#f59e0b}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
   #map{position:absolute;inset:0}
-  #panel{position:absolute;top:12px;left:12px;width:290px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);
+  #panel{position:absolute;top:12px;left:12px;width:300px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);
     backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:5}
   h1{font-size:15px;margin:0 0 2px;letter-spacing:.2px}
-  .sub{font-size:11px;color:var(--dim);margin-bottom:12px}
+  .sub{font-size:11px;color:var(--dim);margin-bottom:10px}
   .big{font-size:22px;font-weight:650;letter-spacing:-.5px}
   .big span{font-size:11px;color:var(--dim);font-weight:400;display:block;letter-spacing:0}
-  .row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);cursor:pointer;user-select:none}
-  .row:first-of-type{border-top:0}
-  input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px}
-  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
-  .nm{flex:1;font-size:13px}
-  .n{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px}
-  #q{width:100%;padding:8px 10px;margin:10px 0 4px;border-radius:9px;border:1px solid var(--line);background:#0e1730;color:var(--txt);font-size:13px}
+  h2{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);margin:14px 0 6px;font-weight:600}
+  .row{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;user-select:none;font-size:13px}
+  input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px;flex:0 0 auto}
+  .bar{width:3px;height:14px;border-radius:2px;flex:0 0 auto}
+  .nm{flex:1}
+  .n{font-variant-numeric:tabular-nums;color:var(--dim);font-size:11px}
+  select,#q{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#0e1730;color:var(--txt);font-size:13px;margin-top:2px}
+  #q{margin:10px 0 4px}
   #res{max-height:150px;overflow:auto;font-size:12px}
   #res div{padding:6px 8px;border-radius:7px;cursor:pointer}
   #res div:hover{background:rgba(255,255,255,.07)}
@@ -32,11 +33,11 @@
   #home{position:absolute;top:12px;right:12px;z-index:5;background:var(--panel);border:1px solid var(--line);color:var(--txt);
     border-radius:11px;padding:9px 13px;font-size:13px;cursor:pointer;backdrop-filter:blur(10px)}
   #home:hover{border-color:var(--acc)}
-  .maplibregl-popup-content{background:#0d1324;color:var(--txt);border:1px solid var(--line);border-radius:10px;font:12px/1.5 system-ui;padding:9px 12px}
+  .maplibregl-popup-content{background:#0d1324;color:var(--txt);border:1px solid var(--line);border-radius:10px;font:12px/1.5 system-ui;padding:9px 12px;max-width:260px}
   .maplibregl-popup-tip{border-top-color:#0d1324!important;border-bottom-color:#0d1324!important}
   .maplibregl-ctrl-attrib{background:rgba(11,16,32,.75)!important;color:#8fa0c0!important;font-size:10px}
   .maplibregl-ctrl-attrib a{color:#b9c7e2!important}
-  @media(max-width:640px){#panel{width:calc(100% - 24px);max-height:46%}#hud{display:none}}
+  @media(max-width:640px){#panel{width:calc(100% - 24px);max-height:52%}#hud{display:none}}
 </style>
 </head>
 <body>
@@ -44,10 +45,13 @@
 <div id="panel">
   <h1>GTFS España · NAP</h1>
   <div class="sub">Red de transporte público · datos abiertos MITRAMS</div>
-  <div class="big" id="tot">—<span>paradas en el mapa</span></div>
+  <div class="big" id="tot">—<span>marcas en pantalla</span></div>
   <input id="q" placeholder="Buscar parada o ciudad…" autocomplete="off" />
   <div id="res"></div>
-  <div id="filtros" style="margin-top:10px"></div>
+  <h2>Modo de transporte</h2>
+  <div id="modos"></div>
+  <h2>Empresa</h2>
+  <select id="op"><option value="">Todas</option></select>
 </div>
 <button id="home">España</button>
 <div id="hud">zoom <b id="hz">—</b> · tiles <b id="ht">0</b> · <b id="hk">0</b> KB · <b id="hf">—</b> fps · heap <b id="hm">—</b> MB</div>
@@ -55,27 +59,59 @@
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/pmtiles.js"></script>
 <script>
-const TIPOS = {
-  "Autobús": "#f59e0b", "Autobuses": "#f59e0b", "Ferroviario": "#3b82f6", "Metro": "#8b5cf6",
-  "Marítimo": "#06b6d4", "Aéreo": "#ef4444", "Tranvía": "#22c55e", "Funicular": "#a3e635"
+window.__errs=[];window.addEventListener("error",e=>window.__errs.push(e.message));window.addEventListener("unhandledrejection",e=>window.__errs.push(String(e.reason)));
+const MODOS = {
+  "3":   { n: "Autobús",            c: "#f59e0b" },
+  "704": { n: "Bus lanzadera",      c: "#fbbf24" },
+  "715": { n: "Bus a demanda",      c: "#fcd34d" },
+  "200": { n: "Bus larga distancia",c: "#fde68a" },
+  "2":   { n: "Tren",               c: "#3b82f6" },
+  "1":   { n: "Metro",              c: "#8b5cf6" },
+  "0":   { n: "Tranvía",            c: "#22c55e" },
+  "900": { n: "Tranvía",            c: "#22c55e" },
+  "7":   { n: "Funicular",          c: "#a3e635" },
+  "4":   { n: "Ferry",              c: "#06b6d4" }
 };
-const color = t => TIPOS[t] || "#94a3b8";
+const BUS = ["3", "704", "715", "200"], RAIL = ["0", "1", "2", "7", "900"], FERRY = ["4"];
 
 const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
 
 const map = new maplibregl.Map({
   container: "map",
-  style: "https://tiles.openfreemap.org/styles/dark",
+  style: "estilo.json",
   bounds: [[-9.9, 35.2], [4.7, 44.0]],
   minZoom: 4, maxZoom: 16, maxTileCacheSize: 512, fadeDuration: 0, attributionControl: true
 });
 
-window.__bench = { t0: performance.now(), frames: 0, reqs: 0, bytes: 0 };
-function tick(){ window.__bench.frames++; requestAnimationFrame(tick); }
-requestAnimationFrame(tick);
+const bench = { t0: performance.now(), frames: 0 };
+(function tick(){ bench.frames++; requestAnimationFrame(tick); })();
 
-map.on("load", () => {
+let modoOn = new Set(Object.keys(MODOS));
+let opSel = "";
+let conteo = {};
+
+function filtroLineas(grupo) {
+  const sel = grupo === "bus" ? BUS : grupo === "rail" ? RAIL : FERRY;
+  const activos = sel.filter(t => modoOn.has(t));
+  if (!activos.length) return ["==", ["get", "tipo"], "__nada__"];
+  const f = ["in", ["get", "tipo"], ["literal", activos]];
+  if (opSel) return ["all", f, ["==", ["get", "op"], opSel]];
+  return f;
+}
+
+function aplicar() {
+  map.setFilter("lines-bus", filtroLineas("bus"));
+  map.setFilter("lines-rail", filtroLineas("rail"));
+  map.setFilter("lines-ferry", filtroLineas("ferry"));
+  map.setFilter("stops", opSel ? ["==", ["get", "op"], opSel] : null);
+  actualizarHud();
+}
+
+function dibujar() {
+  if (map.getLayer("stops")) return;
+  if (!map.getStyle() || !map.getStyle().layers.length) { setTimeout(dibujar, 700); return; }
+  try {
   map.addSource("stops", { type: "vector", url: "pmtiles://stops.pmtiles", maxzoom: 14 });
   map.addLayer({
     id: "stops", type: "circle", source: "stops", "source-layer": "stops",
@@ -87,80 +123,119 @@ map.on("load", () => {
       "circle-stroke-color": "#0b1020", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 0, 12, 0.8]
     }
   });
+
+  map.addSource("lines", { type: "vector", url: "pmtiles://lines.pmtiles", maxzoom: 14 });
+  const capa = (id, color, ancho, opac) => ({
+    id, type: "line", source: "lines", "source-layer": "lines",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: {
+      "line-color": ["case", ["==", ["length", ["get", "color"]], 6], ["concat", "#", ["get", "color"]], color],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 4, ancho * 0.5, 8, ancho, 12, ancho * 1.5, 16, ancho * 2.2],
+      "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, opac * 0.6, 10, opac, 14, opac]
+    }
+  });
+  // bus abajo; ferrocarril y ferry encima para que no se pierdan bajo 11.000 líneas de autobús
+  map.addLayer(capa("lines-bus", "#f59e0b", 1.0, 0.5), "stops");
+  map.addLayer(capa("lines-ferry", "#06b6d4", 1.6, 0.85), "stops");
+  map.addLayer(capa("lines-rail", "#3b82f6", 2.2, 0.95), "stops");
+
+  ["lines-bus", "lines-rail", "lines-ferry"].forEach(id => {
+    map.on("click", id, popupLinea);
+    map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
+  });
+
   map.on("click", "stops", e => {
     const p = e.features[0].properties;
-    const txt = p.nombre ? `<b>${p.nombre}</b><br>${p.tipo}${p.op ? " · " + p.op : ""}` : `<b>${p.n}</b> paradas (${p.tipo})`;
+    const txt = p.nombre ? `<b>${p.nombre}</b><br>${p.tipo}${p.op ? " · " + p.op : ""}`
+                         : `<b>${p.n}</b> paradas (${p.tipo})`;
     new maplibregl.Popup({ closeButton: false, offset: 8 }).setLngLat(e.lngLat).setHTML(txt).addTo(map);
   });
   map.on("mouseenter", "stops", () => map.getCanvas().style.cursor = "pointer");
   map.on("mouseleave", "stops", () => map.getCanvas().style.cursor = "");
-  try {
-    map.addSource("lines", { type: "vector", url: "pmtiles://lines.pmtiles", maxzoom: 14 });
-    map.addLayer({
-      id: "lines", type: "line", source: "lines", "source-layer": "lines",
-      layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": ["case",
-                 ["==", ["length", ["get", "color"]], 6], ["concat", "#", ["get", "color"]],
-                 ["match", ["get", "tipo"], "0", "#22c55e", "1", "#8b5cf6", "2", "#3b82f6", "3", "#f59e0b", "4", "#06b6d4", "#94a3b8"]],
-               "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 8, 1, 12, 1.6, 16, 2.4],
-               "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 0.55, 14, 0.8] }
-    }, "stops");
-  } catch (e) { console.warn("lines no disponible", e); }
-  cargarFiltros();
-  actualizarHud();
-});
 
-const tipos = {};
-function cargarFiltros(){
-  document.getElementById("filtros").innerHTML = "";
-  const total = Object.values(tipos).reduce((a,b)=>a+b,0);
-  document.getElementById("tot").innerHTML = total.toLocaleString("es-ES") + "<span>paradas en el mapa</span>";
-  Object.entries(tipos).sort((a,b)=>b[1]-a[1]).forEach(([t,n]) => {
+  pintarModos();
+  pintarOperadores();
+  aplicar();
+  } catch(e){ window.__errs.push("LOAD: "+e.message); }
+}
+map.on("load", dibujar);
+setTimeout(dibujar, 6000);
+map.on("idle", dibujar);
+
+function popupLinea(e) {
+  const p = e.features[0].properties;
+  const m = MODOS[p.tipo] || { n: "Otros", c: "#94a3b8" };
+  const html = `<b>${p.short ? "Línea " + p.short : "Servicio"}</b><br>
+    <span style="color:${m.c}">${m.n}</span>${p.op ? "<br>" + p.op : ""}`;
+  new maplibregl.Popup({ closeButton: false, offset: 6 }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+}
+
+function pintarModos() {
+  const cont = document.getElementById("modos");
+  cont.innerHTML = "";
+  const orden = ["3", "200", "704", "715", "2", "1", "0", "900", "7", "4"];
+  orden.forEach(t => {
+    const m = MODOS[t];
+    if (!m) return;
     const el = document.createElement("label");
     el.className = "row";
-    el.innerHTML = `<input type="checkbox" checked data-t="${t}"><span class="dot" style="background:${color(t)}"></span>
-      <span class="nm">${t}</span><span class="n">${n.toLocaleString("es-ES")}</span>`;
-    el.querySelector("input").onchange = aplicarFiltro;
-    document.getElementById("filtros").appendChild(el);
+    el.innerHTML = `<input type="checkbox" checked data-t="${t}"><span class="bar" style="background:${m.c}"></span>
+      <span class="nm">${m.n}</span><span class="n">${(conteo[t] || 0).toLocaleString("es-ES")}</span>`;
+    el.querySelector("input").onchange = ev => {
+      ev.target.checked ? modoOn.add(t) : modoOn.delete(t);
+      aplicar();
+    };
+    cont.appendChild(el);
   });
 }
-let tiposOn = null;
-function aplicarFiltro(){
-  const on = [...document.querySelectorAll("#filtros input:checked")].map(i => i.dataset.t);
-  tiposOn = on.length === document.querySelectorAll("#filtros input").length ? null : on;
-  const f = tiposOn ? ["in", ["get", "tipo"], ["literal", tiposOn]] : null;
-  map.setFilter("stops", f);
-  actualizarHud();
-}
 
-function actualizarHud(){
-  const z = map.getZoom().toFixed(1);
-  const feats = map.queryRenderedFeatures({ layers: ["stops"] }).length;
-  const res = performance.getEntriesByType("resource").filter(r => r.name.includes(".pmtiles"));
-  const kb = res.reduce((a,r)=>a+(r.transferSize||0),0)/1024;
-  const fps = (window.__bench.frames / ((performance.now()-window.__bench.t0)/1000)).toFixed(0);
-  document.getElementById("hz").textContent = z;
-  document.getElementById("ht").textContent = res.length;
-  document.getElementById("hk").textContent = kb.toFixed(0);
-  document.getElementById("hf").textContent = fps;
-  document.getElementById("hm").textContent = performance.memory ? (performance.memory.usedJSHeapSize/1048576).toFixed(0) : "—";
-  document.getElementById("tot").innerHTML = feats.toLocaleString("es-ES") + "<span>marcas en pantalla</span>";
+function pintarOperadores() {
+  const sel = document.getElementById("op");
+  const ops = window.__ops || {};
+  const lista = Object.entries(ops).sort((a, b) => b[1] - a[1]);
+  sel.innerHTML = `<option value="">Todas (${lista.length})</option>` +
+    lista.map(([o, n]) => `<option value="${o.replace(/"/g, "&quot;")}">${o} (${n})</option>`).join("");
+  sel.onchange = () => { opSel = sel.value; aplicar(); };
 }
 
 let t = null;
 map.on("moveend", () => { clearTimeout(t); t = setTimeout(actualizarHud, 120); });
+
+function actualizarHud() {
+  const feats = map.queryRenderedFeatures({ layers: ["stops"] }).length;
+  const res = performance.getEntriesByType("resource").filter(r => r.name.includes(".pmtiles"));
+  const kb = res.reduce((a, r) => a + (r.transferSize || 0), 0) / 1024;
+  const fps = (bench.frames / ((performance.now() - bench.t0) / 1000)).toFixed(0);
+  document.getElementById("hz").textContent = map.getZoom().toFixed(1);
+  document.getElementById("ht").textContent = res.length;
+  document.getElementById("hk").textContent = kb.toFixed(0);
+  document.getElementById("hf").textContent = fps;
+  document.getElementById("hm").textContent = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(0) : "—";
+  document.getElementById("tot").innerHTML = feats.toLocaleString("es-ES") + "<span>marcas en pantalla</span>";
+}
 setInterval(actualizarHud, 1000);
 document.getElementById("home").onclick = () => map.fitBounds([[-9.9, 35.2], [4.7, 44.0]], { duration: 700 });
 
-// Búsqueda sobre índice ligero
+Promise.all([
+  fetch("modos.json").then(r => r.json()).catch(() => ({})),
+  fetch("operadores.json").then(r => r.json()).catch(() => ({}))
+]).then(([m, o]) => {
+  conteo = m; window.__ops = o;
+  if (document.getElementById("modos").children.length) pintarModos();
+  pintarOperadores();
+});
+
 let idx = null;
 const qi = document.getElementById("q"), res = document.getElementById("res");
 qi.addEventListener("focus", async () => {
   if (idx) return;
   qi.placeholder = "cargando índice…";
-  try { idx = await (await fetch("busqueda.json")).json(); qi.placeholder = "Buscar parada o ciudad…";
-        if (qi.value.trim().length >= 2) qi.dispatchEvent(new Event("input")); }
-  catch { qi.placeholder = "índice no disponible"; }
+  try {
+    idx = await (await fetch("busqueda.json")).json();
+    qi.placeholder = "Buscar parada o ciudad…";
+    if (qi.value.trim().length >= 2) qi.dispatchEvent(new Event("input"));
+  } catch { qi.placeholder = "índice no disponible"; }
 });
 qi.addEventListener("input", () => {
   const q = qi.value.trim().toLowerCase();
@@ -168,16 +243,15 @@ qi.addEventListener("input", () => {
   if (!idx || q.length < 2) return;
   const out = [];
   for (const [nom, lat, lon, tipo] of idx) {
-    if (nom.toLowerCase().includes(q)) { out.push([nom, lat, lon, tipo]); if (out.length >= 18) break; }
+    if (nom.toLowerCase().includes(q)) { out.push([nom, lat, lon, tipo]); if (out.length >= 16) break; }
   }
   for (const [nom, lat, lon, tipo] of out) {
     const d = document.createElement("div");
-    d.textContent = nom;
+    d.innerHTML = `${nom} <span style="color:#93a3c4;font-size:11px">· ${tipo}</span>`;
     d.onclick = () => { map.flyTo({ center: [lon, lat], zoom: 15.5 }); res.innerHTML = ""; qi.value = nom; };
     res.appendChild(d);
   }
 });
-fetch("tipos.json").then(r => r.json()).then(o => { Object.assign(tipos, o); cargarFiltros(); }).catch(() => {});
 </script>
 </body>
 </html>

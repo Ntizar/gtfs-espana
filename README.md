@@ -33,7 +33,11 @@ NAP API ──► 169 ZIP GTFS ──► paradas / rutas / shapes (CSV + GeoJSON
   a partir de z12. `tiler2.js` — líneas: simplificadas con Douglas-Peucker y **recortadas por tile**
   (Liang-Barsky), de modo que las rutas interurbanas siguen apareciendo a zoom de calle.
 - `pack.py` — empaqueta los `.pbf` en MBTiles (TMS invertida) para convertirlos con `pmtiles`.
-- `index.html` — MapLibre GL JS + PMTiles, filtros por tipo de transporte, búsqueda y HUD.
+- `index.html` — MapLibre GL JS + PMTiles. Filtros por **modo** (bus, tren, metro, tranvía,
+  ferry, funicular) y por **empresa** (129 operadores); bus capas separadas para que el ferrocarril
+  no se pierda bajo 11.000 líneas de autobús.
+- `estilo.json` — basemap de OpenFreeMap servido en local (sin depender de su CDN para el estilo).
+- `resumen.mjs` — recorre los tiles y extrae los conteos de `modos.json` y `operadores.json`.
 
 ## Reproducir
 

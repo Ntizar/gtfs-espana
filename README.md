@@ -1,0 +1,54 @@
+# GTFS España · visor del NAP
+
+Demo de visualización de **toda la red de transporte público de España** publicada en el
+Punto de Acceso Nacional (NAP) del Ministerio de Transportes: 169 feeds GTFS, ~215.000 paradas
+y ~24.000 rutas, servidos como teselas vectoriales desde GitHub Pages.
+
+**Datos:** [nap.transportes.gob.es](https://nap.transportes.gob.es) · Licencia de Datos Abiertos
+MITRAMS. Cada operador conserva la titularidad de sus datos.
+
+## Qué demuestra
+
+- Servir cientos de miles de puntos y decenas de miles de líneas **sin servidor ni base de datos**:
+  MVT preagregado en pirámide de zoom, empaquetado en PMTiles y servido por HTTP Range.
+- Que el límite no son los datos: es lo que se pide. A zoom de país se piden agregados de 8 px;
+  a zoom de calle, solo las paradas del tile.
+- Que GitHub Pages aguanta esto si el fichero está bien troceado (≤100 MB por archivo).
+
+## Arquitectura
+
+```
+NAP API ──► 169 ZIP GTFS ──► paradas / rutas / shapes (CSV + GeoJSONL)
+                                   │
+                                   ├─► agregación por celda z4–z11, puntos z12–z14  ─┐
+                                   └─► simplificación Douglas-Peucker por zoom      ─┤
+                                                                                     ▼
+                                                        MVT (vt-pbf) ──► MBTiles ──► PMTiles
+                                                                                     │
+                                                                        GitHub Pages ◄┘
+```
+
+- `pipeline.py` — descarga cada GTFS del NAP y extrae paradas, rutas y shapes. Reanudable.
+- `tiler.js` — genera los tiles MVT: paradas agregadas por celda (64/4096 ≈ 8 px) en zoom bajo,
+  puntos individuales a partir de z12; líneas simplificadas con tolerancia creciente.
+- `pack.py` — empaqueta los `.pbf` en MBTiles (TMS invertida) para convertirlos con `pmtiles`.
+- `index.html` — MapLibre GL JS + PMTiles, filtros por tipo de transporte, búsqueda y HUD.
+
+## Reproducir
+
+```bash
+echo TU_API_KEY_NAP > ~/.hermes/nap.key
+python3 pipeline.py            # ~725 MB de ZIPs, se borran tras extraer
+node tiler.js                  # tiles MVT
+python3 pack.py                # stops.mbtiles + lines.mbtiles
+pmtiles convert stops.mbtiles stops.pmtiles
+pmtiles convert lines.mbtiles lines.pmtiles
+python3 -m http.server 8099    # NO sirve: no soporta Range (usa un servidor con 206)
+```
+
+Necesita un servidor con `Range` (206) para probar en local; GitHub Pages lo hace.
+
+## Atribución
+
+Datos: Ministerio de Transportes y Movilidad Sostenible — NAP. Licencia de Datos Abiertos MITRAMS.
+Mapa base: © OpenStreetMap contributors, © CARTO.

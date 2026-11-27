@@ -1,0 +1,9 @@
+data/tmp/
+data/csv/
+tiles/
+node_modules/
+*.mbtiles
+*.zip
+package-lock.json
+pmtiles
+servidor.py

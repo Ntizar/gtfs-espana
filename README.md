@@ -1,8 +1,8 @@
 # GTFS España · visor del NAP
 
 Demo de visualización de **toda la red de transporte público de España** publicada en el
-Punto de Acceso Nacional (NAP) del Ministerio de Transportes: 169 feeds GTFS, ~215.000 paradas
-y ~24.000 rutas, servidos como teselas vectoriales desde GitHub Pages.
+Punto de Acceso Nacional (NAP) del Ministerio de Transportes: 169 feeds GTFS, 235.317 paradas
+y 31.970 rutas, servidos como teselas vectoriales desde GitHub Pages.
 
 **Datos:** [nap.transportes.gob.es](https://nap.transportes.gob.es) · Licencia de Datos Abiertos
 MITRAMS. Cada operador conserva la titularidad de sus datos.

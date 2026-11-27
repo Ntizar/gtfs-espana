@@ -29,8 +29,9 @@ NAP API ──► 169 ZIP GTFS ──► paradas / rutas / shapes (CSV + GeoJSON
 ```
 
 - `pipeline.py` — descarga cada GTFS del NAP y extrae paradas, rutas y shapes. Reanudable.
-- `tiler.js` — genera los tiles MVT: paradas agregadas por celda (64/4096 ≈ 8 px) en zoom bajo,
-  puntos individuales a partir de z12; líneas simplificadas con tolerancia creciente.
+- `tiler.js` — paradas: agregadas por celda (8 px; 16 px a z≤8) en zoom bajo, puntos individuales
+  a partir de z12. `tiler2.js` — líneas: simplificadas con Douglas-Peucker y **recortadas por tile**
+  (Liang-Barsky), de modo que las rutas interurbanas siguen apareciendo a zoom de calle.
 - `pack.py` — empaqueta los `.pbf` en MBTiles (TMS invertida) para convertirlos con `pmtiles`.
 - `index.html` — MapLibre GL JS + PMTiles, filtros por tipo de transporte, búsqueda y HUD.
 

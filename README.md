@@ -19,9 +19,10 @@ MITRAMS. Cada operador conserva la titularidad de sus datos.
   servicios en día laborable. Se calculan de `stop_times.txt` + `calendar.txt` y, cuando el feed
   usa plantillas (`frequencies.txt`, caso del Metro de Madrid), del intervalo declarado.
 
-Límites conocidos: solo día laborable (sin sábados, domingos ni festivos), 167 de los 169 feeds
-tienen `stop_times` utilizable, y los tiempos se recortan a las 30:00 (los servicios de madrugada
-del día siguiente no entran).
+Cobertura real: **169.941 paradas con horario** de 235.317. Límites conocidos: solo día laborable
+(sin sábados, domingos ni festivos); tres feeds (920, 964, 1541) no publican `trips.txt` ni
+`stop_times.txt` en origen, así que no hay nada que calcular; y los tiempos se recortan a las
+30:00, de modo que los servicios de madrugada del día siguiente no entran.
 
 ## Qué demuestra
 

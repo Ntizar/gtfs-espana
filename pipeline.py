@@ -104,8 +104,11 @@ def horarios_feed(z, cid, buscar):
         rr = buscar(z, "routes.txt")
         if rr:
             for r in iter_csv(z, rr):
-                rutas[r.get("route_id")] = ((r.get("route_short_name") or r.get("route_long_name") or "")[:16],
-                                            int(r.get("route_type") or 3))
+                try:
+                    rt = int(r.get("route_type") or 3)
+                except (TypeError, ValueError):
+                    rt = -1  # algunos feeds publican el modo como texto ("TransporteAereo")
+                rutas[r.get("route_id")] = ((r.get("route_short_name") or r.get("route_long_name") or "")[:16], rt)
         st = buscar(z, "stop_times.txt")
         if not st:
             return 0

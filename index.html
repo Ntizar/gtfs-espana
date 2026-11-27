@@ -142,12 +142,11 @@ function dibujar() {
   map.addLayer(capa("lines-rail", "#3b82f6", 2.2, 0.95), "stops");
 
   ["lines-bus", "lines-rail", "lines-ferry"].forEach(id => {
-    map.on("click", id, popupLinea);
     map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
     map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
   });
 
-  map.on("click", "stops", async e => {
+  async function popupParada(e) {
     const p = e.features[0].properties;
     const cab = p.nombre ? `<b>${p.nombre}</b><br><span style="color:#93a3c4">${p.tipo}${p.op ? " · " + p.op : ""}</span>`
                          : `<b>${p.n}</b> paradas (${p.tipo})`;
@@ -187,9 +186,19 @@ function dibujar() {
       el.querySelector(".hor").innerHTML = pinta(+b.dataset.d);
     });
     pop.setDOMContent(el);
-  });
+  }
   map.on("mouseenter", "stops", () => map.getCanvas().style.cursor = "pointer");
   map.on("mouseleave", "stops", () => map.getCanvas().style.cursor = "");
+
+  // un solo click: la parada gana a la linea que pasa por debajo
+  map.on("click", e => {
+    const ver = id => map.getLayer(id);
+    const st = ver("stops") ? map.queryRenderedFeatures(e.point, { layers: ["stops"] }) : [];
+    if (st.length) return popupParada({ lngLat: e.lngLat, point: e.point, features: [st[0]] });
+    const capas = ["lines-rail", "lines-ferry", "lines-bus"].filter(ver);
+    const ln = capas.length ? map.queryRenderedFeatures(e.point, { layers: capas }) : [];
+    if (ln.length) popupLinea({ lngLat: e.lngLat, point: e.point, features: [ln[0]] });
+  });
 
   pintarModos();
   pintarOperadores();

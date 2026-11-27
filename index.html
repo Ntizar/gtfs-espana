@@ -174,12 +174,14 @@ function dibujar() {
       return `<table style="margin-top:4px;font-size:11.5px;border-collapse:collapse">${filas}</table>`;
     };
     const el = document.createElement("div");
+    el.onclick = ev => ev.stopPropagation();
     el.innerHTML = cab + '<div style="display:flex;gap:5px;margin-top:7px">' +
       DIAS.map((t, k) => `<button data-d="${k}" style="flex:1;padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:${k === 0 ? "#f59e0b" : "transparent"};color:${k === 0 ? "#101020" : "#c8d5ee"};font-size:10.5px;cursor:pointer">${t}</button>`).join("") +
       `</div><div class="hor"></div>
        <div style="color:#6f7f9f;font-size:10px;margin-top:5px">${lineas.length} línea${lineas.length > 1 ? "s" : ""} · día laborable por defecto</div>`;
     el.querySelector(".hor").innerHTML = pinta(0);
-    el.querySelectorAll("button").forEach(b => b.onclick = () => {
+    el.querySelectorAll("button").forEach(b => b.onclick = (ev) => {
+      ev.stopPropagation(); ev.preventDefault();
       el.querySelectorAll("button").forEach(x => { x.style.background = "transparent"; x.style.color = "#c8d5ee"; });
       b.style.background = "#f59e0b"; b.style.color = "#101020";
       el.querySelector(".hor").innerHTML = pinta(+b.dataset.d);

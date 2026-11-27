@@ -112,8 +112,9 @@ def procesar(zip_path, meta):
     vistos = set()
     for t in iter_csv(z, buscar(z, "trips.txt")):
         rid, sid = t.get("route_id"), t.get("shape_id")
-        if rid and sid and rid not in vistos:
-            vistos.add(rid)
+        # todas las parejas ruta-shape, no solo la primera: cada ruta tiene variantes
+        if rid and sid and (rid, sid) not in vistos:
+            vistos.add((rid, sid))
             rs.write({"route_id": rid[:40], "shape_id": sid[:40], "conjunto": cid})
     rs.close()
 

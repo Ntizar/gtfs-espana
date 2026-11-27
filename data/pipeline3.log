@@ -1,0 +1,171 @@
+pendientes 169 de 169
+[1/169] AECFA slots 3.6MB paradas=29 rutas=1715 shape_pts=0 t=1s
+[2/169] AISA - Comunidad de Madrid 1.7MB paradas=499 rutas=27 shape_pts=31180 t=2s
+[3/169] ALSA autobuses 6.9MB paradas=11111 rutas=1763 shape_pts=0 t=3s
+[4/169] Alavabus 1.9MB paradas=698 rutas=53 shape_pts=144282 t=5s
+[5/169] Ancebus 0.0MB paradas=26 rutas=2 shape_pts=0 t=5s
+[6/169] Arroyobus 0.1MB paradas=67 rutas=4 shape_pts=8150 t=6s
+[7/169] Autobus Madrid-Aranda de Duero-Burgo de Osma 0.0MB paradas=36 rutas=4 shape_pts=0 t=6s
+[8/169] Autobuses Cinco Villas 0.0MB paradas=67 rutas=19 shape_pts=334 t=7s
+[9/169] Autobuses Empresa Casas 0.4MB paradas=374 rutas=24 shape_pts=33632 t=8s
+[10/169] Autobuses Junta de Extremadura 0.1MB paradas=520 rutas=184 shape_pts=0 t=8s
+[11/169] Autobuses La Unión (ALU) 0.0MB paradas=106 rutas=11 shape_pts=1221 t=9s
+[12/169] Autobuses Samar 0.1MB paradas=0 rutas=108 shape_pts=0 t=9s
+[13/169] Autobuses Sarbus – La Vallesana 1.2MB paradas=944 rutas=58 shape_pts=101320 t=10s
+[14/169] Autobuses TCC Barcelona 0.1MB paradas=107 rutas=8 shape_pts=4454 t=11s
+[15/169] Autobuses Urbanos Dos Hermanas 0.0MB paradas=151 rutas=6 shape_pts=0 t=11s
+[16/169] Autobuses Urbanos de AISA. Ciudad Real y Sese 0.3MB paradas=242 rutas=8 shape_pts=0 t=12s
+[17/169] Autobuses Vega de Tirados 0.0MB paradas=8 rutas=1 shape_pts=0 t=12s
+[18/169] Autobuses Xunta de Galicia 142.8MB paradas=27365 rutas=7647 shape_pts=8288353 t=58s
+[19/169] Autobuses del Gobierno de Aragón 16.4MB paradas=1642 rutas=355 shape_pts=1117244 t=64s
+[20/169] Autobuses del Área de la Serranía de Albarrac 1.2MB paradas=61 rutas=15 shape_pts=121859 t=65s
+[21/169] Autobuses del Área del campo de Belchite con  0.7MB paradas=37 rutas=7 shape_pts=69783 t=66s
+[22/169] Autobuses interurbanos de la Comunidad de Mad 70.2MB paradas=8409 rutas=354 shape_pts=2424709 t=81s
+[23/169] Autobuses urbanos de Alicante 1.6MB paradas=655 rutas=28 shape_pts=17879 t=82s
+[24/169] Autobuses urbanos de San Vicente del Raspeig 0.1MB paradas=100 rutas=3 shape_pts=3323 t=82s
+[25/169] Autobuses y trenes en Cataluña (versión compl 90.0MB paradas=41048 rutas=2452 shape_pts=5916560 t=111s
+[26/169] Autobuses y trenes en Cataluña (versión simpl 56.0MB paradas=27817 rutas=1612 shape_pts=3366056 t=125s
+[27/169] Autobusos de Lleida 0.4MB paradas=250 rutas=14 shape_pts=16698 t=126s
+[28/169] Autobús Comarca de Pamplona 17.8MB paradas=563 rutas=54 shape_pts=35062 t=128s
+[29/169] Autobús Principado de Asturias 6.2MB paradas=6421 rutas=615 shape_pts=837308 t=131s
+[30/169] Autobús de la isla de Ibiza 0.8MB paradas=592 rutas=31 shape_pts=40862 t=132s
+[31/169] Autobús de la isla de Menorca 0.1MB paradas=223 rutas=36 shape_pts=0 t=133s
+[32/169] Autobús en Cantabria 0.3MB paradas=936 rutas=65 shape_pts=0 t=133s
+[33/169] Autobús interurbano Comunidad Valenciana 15.5MB paradas=5363 rutas=302 shape_pts=778677 t=138s
+[34/169] Autobús interurbano de Cataluña 23.0MB paradas=9168 rutas=934 shape_pts=2260088 t=147s
+[35/169] Autobús interurbano de Navarra 5.8MB paradas=226 rutas=30 shape_pts=321341 t=149s
+[36/169] Autobús interurbano de Tenerife 21.9MB paradas=0 rutas=183 shape_pts=782751 t=154s
+[37/169] Autobús metropolitano Barcelona 7.7MB paradas=4972 rutas=140 shape_pts=179966 t=157s
+[38/169] Autobús urbano de Aranda de Duero 0.1MB paradas=38 rutas=3 shape_pts=1928 t=157s
+[39/169] Autobús urbano de Burgos 1.0MB paradas=470 rutas=29 shape_pts=19968 t=158s
+[40/169] Autobús urbano de Castellón de la Plana 7.8MB paradas=271 rutas=21 shape_pts=11299 t=160s
+[41/169] Autobús urbano de Cáceres 1.6MB paradas=237 rutas=43 shape_pts=12579 t=161s
+[42/169] Autobús urbano de Córdoba 3.0MB paradas=725 rutas=34 shape_pts=42362 t=162s
+[43/169] Autobús urbano de Fuengirola 0.0MB paradas=103 rutas=5 shape_pts=602 t=162s
+[44/169] Autobús urbano de Girona 0.5MB paradas=251 rutas=8 shape_pts=24467 t=163s
+[45/169] Autobús urbano de Granada 3.0MB paradas=692 rutas=34 shape_pts=35959 t=164s
+[46/169] Autobús urbano de Huesca 0.0MB paradas=68 rutas=4 shape_pts=0 t=164s
+[47/169] Autobús urbano de Las Palmas de Gran Canaria 1.1MB paradas=0 rutas=46 shape_pts=20564 t=165s
+[48/169] Autobús urbano de Madrid 16.8MB paradas=4934 rutas=238 shape_pts=194925 t=168s
+[49/169] Autobús urbano de Madrid (CRTM) 20.3MB paradas=4934 rutas=239 shape_pts=196224 t=170s
+[50/169] Autobús urbano de Mataró 0.2MB paradas=153 rutas=18 shape_pts=7382 t=171s
+[51/169] Autobús urbano de Málaga 4.5MB paradas=1119 rutas=48 shape_pts=41587 t=172s
+[52/169] Autobús urbano de Ourense 1.5MB paradas=627 rutas=236 shape_pts=88331 t=173s
+[53/169] Autobús urbano de Palma de Mallorca 0.5MB paradas=881 rutas=42 shape_pts=48979 t=174s
+[54/169] Autobús urbano de Pinto 0.0MB paradas=59 rutas=2 shape_pts=2503 t=175s
+[55/169] Autobús urbano de Soria 0.0MB paradas=82 rutas=7 shape_pts=0 t=175s
+[56/169] Autobús urbano de Tarrasa 1.2MB paradas=350 rutas=17 shape_pts=0 t=176s
+[57/169] Autobús urbano de Valencia 6.3MB paradas=1149 rutas=50 shape_pts=94395 t=177s
+[58/169] Autobús urbano de Valladolid 2.6MB paradas=581 rutas=54 shape_pts=98553 t=178s
+[59/169] Autobús urbano de Vic 0.0MB paradas=76 rutas=7 shape_pts=1671 t=179s
+[60/169] Autobús urbano de la Coruña 3.6MB paradas=538 rutas=25 shape_pts=15755 t=180s
+[61/169] Autobús urbano de Ávila 0.2MB paradas=194 rutas=9 shape_pts=338 t=180s
+[62/169] Autobús y tranvía de Sevilla 2.1MB paradas=1055 rutas=59 shape_pts=0 t=181s
+[63/169] Autocares Autocorb 0.1MB paradas=170 rutas=8 shape_pts=6410 t=182s
+[64/169] Autocares Baraza 0.1MB paradas=50 rutas=6 shape_pts=6286 t=182s
+[65/169] Autocares Costa 0.1MB paradas=446 rutas=58 shape_pts=1540 t=183s
+[66/169] Autocares Galán Gómez 0.0MB paradas=6 rutas=1 shape_pts=12 t=183s
+[67/169] Autocares J Cristeto 0.0MB paradas=26 rutas=3 shape_pts=78 t=183s
+[68/169] Autocares Lázara 0.2MB paradas=1321 rutas=129 shape_pts=4903 t=184s
+[69/169] Autocares Medina 0.0MB paradas=43 rutas=5 shape_pts=2690 t=185s
+[70/169] Autocares Rafael Nadal 0.0MB paradas=3 rutas=2 shape_pts=0 t=185s
+[71/169] Autocares Rías Baixas 0.4MB paradas=2438 rutas=277 shape_pts=8843 t=186s
+[72/169] Autocares Álvarez de Viajeros 0.0MB paradas=65 rutas=2 shape_pts=0 t=186s
+[73/169] Autoperiferia 2.7MB paradas=484 rutas=18 shape_pts=166279 t=188s
+[74/169] Bermibusa 0.0MB paradas=20 rutas=1 shape_pts=266 t=188s
+[75/169] Bilbobus 3.4MB paradas=526 rutas=56 shape_pts=73871 t=189s
+[76/169] Bizkaibus 24.1MB paradas=2322 rutas=99 shape_pts=548268 t=194s
+[77/169] Bus urbano de Segovia 0.5MB paradas=155 rutas=13 shape_pts=9843 t=195s
+[78/169] Cercanías Madrid 3.5MB paradas=95 rutas=40 shape_pts=12290 t=196s
+[79/169] Cercanías Renfe 15.1MB paradas=1167 rutas=276 shape_pts=123734 t=198s
+[80/169] Cots Alsina 0.0MB paradas=97 rutas=96 shape_pts=0 t=198s
+[81/169] Direxis Masats 0.4MB paradas=407 rutas=20 shape_pts=53206 t=199s
+[82/169] Direxis TGO 0.4MB paradas=437 rutas=24 shape_pts=57240 t=200s
+[83/169] Donostiabus (Dbus) 4.2MB paradas=540 rutas=49 shape_pts=20503 t=201s
+[84/169] EMT Tarragona 0.3MB paradas=407 rutas=21 shape_pts=0 t=201s
+[85/169] EMTF (Empresa Municipal de Transportes de Fue 0.7MB paradas=176 rutas=7 shape_pts=1122 t=202s
+[86/169] Eixbus, S.A. 0.0MB paradas=11 rutas=1 shape_pts=0 t=203s
+[87/169] Empresa Gilsanz 0.2MB paradas=1244 rutas=144 shape_pts=4991 t=203s
+[88/169] Empresa Martín 2.6MB paradas=703 rutas=26 shape_pts=41318 t=204s
+[89/169] Empresa Ruiz 2.4MB paradas=142 rutas=7 shape_pts=227395 t=206s
+[90/169] Erandio! Busa 0.0MB paradas=55 rutas=2 shape_pts=1219 t=207s
+[91/169] Etxebarribus 0.0MB paradas=24 rutas=2 shape_pts=627 t=207s
+[92/169] Euskotren 1.7MB paradas=812 rutas=13 shape_pts=59776 t=208s
+[93/169] Ferrocarriles de la Generalitat de Cataluña 1.1MB paradas=305 rutas=22 shape_pts=11630 t=209s
+[94/169] Ferry Baleària 0.3MB paradas=17 rutas=44 shape_pts=484 t=210s
+[95/169] Ferry Fred.Olsen 0.1MB paradas=0 rutas=8 shape_pts=590 t=210s
+[96/169] Funicular de Artxanda 0.0MB paradas=2 rutas=1 shape_pts=70 t=211s
+[97/169] Kbus (urbano de Barakaldo) 0.1MB paradas=88 rutas=4 shape_pts=1442 t=211s
+[98/169] La Hispano del Cid, S.A. (HICID) 0.2MB paradas=69 rutas=6 shape_pts=17370 t=212s
+[99/169] Lejoan busa 0.0MB paradas=30 rutas=3 shape_pts=1886 t=212s
+[100/169] Lurraldebus Arrasate 0.1MB paradas=54 rutas=1 shape_pts=8500 t=213s
+[101/169] Lurraldebus Eibar 0.1MB paradas=38 rutas=2 shape_pts=9467 t=213s
+[102/169] Lurraldebus Ekialdebus 1.4MB paradas=235 rutas=33 shape_pts=17406 t=214s
+[103/169] Lurraldebus Euskotren bus 0.9MB paradas=239 rutas=17 shape_pts=32363 t=215s
+[104/169] Lurraldebus Goierrialdea 0.8MB paradas=204 rutas=11 shape_pts=30702 t=216s
+[105/169] Lurraldebus Guipuzcoana 0.4MB paradas=178 rutas=9 shape_pts=13735 t=217s
+[106/169] Lurraldebus Lasarte 0.0MB paradas=63 rutas=3 shape_pts=541 t=217s
+[107/169] Lurraldebus Oiartzun 0.0MB paradas=16 rutas=1 shape_pts=1691 t=218s
+[108/169] Lurraldebus Pesa 1.5MB paradas=196 rutas=26 shape_pts=49558 t=218s
+[109/169] Lurraldebus TBH (Interurbano Tolosa Buruntzal 0.8MB paradas=244 rutas=26 shape_pts=10282 t=219s
+[110/169] Lurraldebus Tolosaldea 0.3MB paradas=238 rutas=21 shape_pts=11870 t=220s
+[111/169] Lurraldebus Zarautz 0.1MB paradas=34 rutas=5 shape_pts=13568 t=220s
+[112/169] Lurraldebus auif 0.2MB paradas=78 rutas=5 shape_pts=2060 t=221s
+[113/169] Manresa Bus 1.4MB paradas=113 rutas=12 shape_pts=5235 t=222s
+[114/169] Metro Bilbao 2.3MB paradas=191 rutas=1 shape_pts=12623 t=222s
+[115/169] Metro Ligero y Tranvía Comunidad de Madrid 0.4MB paradas=96 rutas=4 shape_pts=4342 t=223s
+[116/169] Metro de Granada 1.1MB paradas=26 rutas=1 shape_pts=784 t=224s
+[117/169] Metro de Madrid 1.4MB paradas=1050 rutas=13 shape_pts=57474 t=225s
+[118/169] Metro de Málaga 0.8MB paradas=25 rutas=2 shape_pts=1435 t=226s
+[119/169] Metro de Sevilla 0.0MB paradas=42 rutas=1 shape_pts=0 t=226s
+[120/169] Metro de Valencia 1.5MB paradas=144 rutas=228 shape_pts=900 t=227s
+[121/169] Metrotenerife 0.0MB paradas=0 rutas=2 shape_pts=132 t=227s
+[122/169] Montferri 0.6MB paradas=175 rutas=24 shape_pts=73726 t=229s
+[123/169] Ouigo 0.0MB paradas=16 rutas=11 shape_pts=0 t=229s
+[124/169] Pujol autobuses 0.2MB paradas=168 rutas=10 shape_pts=15714 t=230s
+[125/169] Pérez Cubero 0.0MB paradas=26 rutas=2 shape_pts=0 t=230s
+[126/169] RENFE - Media, Larga Distancia y AVE 0.7MB paradas=1002 rutas=670 shape_pts=0 t=231s
+[127/169] Reus Transport 0.1MB paradas=184 rutas=19 shape_pts=0 t=232s
+[128/169] Rodil 0.0MB paradas=84 rutas=14 shape_pts=201 t=232s
+[129/169] Sagalés (Costa) 1.6MB paradas=468 rutas=30 shape_pts=92666 t=233s
+[130/169] Sagalés (Mataró - St. Celoni) 0.6MB paradas=293 rutas=25 shape_pts=34787 t=234s
+[131/169] Sagalés (Osona) 1.3MB paradas=316 rutas=38 shape_pts=82492 t=235s
+[132/169] Sagalés - Caldentey (Mallorca) 1.1MB paradas=255 rutas=31 shape_pts=75506 t=236s
+[133/169] Sagalés Bages (Transbages) 0.5MB paradas=159 rutas=15 shape_pts=27195 t=237s
+[134/169] Sagalés Bages (Transports Castellá) 0.5MB paradas=258 rutas=19 shape_pts=34285 t=238s
+[135/169] Sagalés Mataró - St. Celoni (Ferrocarriles y  1.2MB paradas=431 rutas=30 shape_pts=69483 t=239s
+[136/169] Sagalés Mataró - St. Celoni (Sagalés) 1.8MB paradas=1118 rutas=84 shape_pts=90373 t=240s
+[137/169] Salamanca de Transportes S.A. 8.9MB paradas=349 rutas=109 shape_pts=26111 t=241s
+[138/169] Sarfa autobuses 1.6MB paradas=448 rutas=27 shape_pts=209621 t=243s
+[139/169] Sopelbus 0.0MB paradas=18 rutas=4 shape_pts=1267 t=243s
+[140/169] Taxitur 0.0MB paradas=2 rutas=1 shape_pts=0 t=244s
+[141/169] Transbordador Puente Bizkaia 0.0MB paradas=2 rutas=1 shape_pts=6 t=244s
+[142/169] Transgran 0.3MB paradas=182 rutas=11 shape_pts=11593 t=245s
+[143/169] Transporte Interurbano del Gobierno de La Rio 2.1MB paradas=209 rutas=26 shape_pts=160320 t=246s
+[144/169] Transporte Metropolitano del Gobierno de La R 0.7MB paradas=111 rutas=11 shape_pts=48499 t=247s
+[145/169] Transporte Rural del Gobierno de La Rioja 0.3MB paradas=72 rutas=6 shape_pts=24667 t=248s
+[146/169] Transporte metropolitano Andalucía 5.3MB paradas=5074 rutas=497 shape_pts=388186 t=251s
+[147/169] Transporte metropolitano de Barcelona (Bus y  8.1MB paradas=3448 rutas=115 shape_pts=104718 t=252s
+[148/169] Transporte público de la Isla de Mallorca 4.7MB paradas=730 rutas=63 shape_pts=264048 t=254s
+[149/169] Transporte urbano de Zaragoza 6.6MB paradas=984 rutas=53 shape_pts=27603 t=255s
+[150/169] Transportes Urbanos de Linares 0.4MB paradas=127 rutas=8 shape_pts=10005 t=256s
+[151/169] Transportes Urbanos de Santander 1.4MB paradas=459 rutas=30 shape_pts=45670 t=257s
+[152/169] Transportes Urbanos de Vitoria (TUVISA) 1.2MB paradas=368 rutas=31 shape_pts=24708 t=258s
+[153/169] Transportes de Murcia 0.4MB paradas=218 rutas=31 shape_pts=16310 t=258s
+[154/169] Tranvía Metropolitano Barcelona 0.5MB paradas=86 rutas=3 shape_pts=9532 t=259s
+[155/169] Tranvía Metropolitano Besós Barcelona 0.3MB paradas=85 rutas=3 shape_pts=3774 t=260s
+[156/169] Tranvía de Murcia 1.0MB paradas=28 rutas=2 shape_pts=633 t=260s
+[157/169] Tranvía de Zaragoza 0.8MB paradas=50 rutas=1 shape_pts=254 t=261s
+[158/169] Trenes y tranvías de Alicante y Costa Blanca 0.2MB paradas=70 rutas=49 shape_pts=2719 t=262s
+[159/169] Tubasa (Transportes Urbanos de Badajoz) 1.6MB paradas=393 rutas=20 shape_pts=9364 t=262s
+[160/169] Unauto 13.3MB paradas=270 rutas=56 shape_pts=21588 t=264s
+[161/169] Urbano de Errentería (Errenteria Urbanoa) 0.1MB paradas=82 rutas=9 shape_pts=10522 t=265s
+[162/169] Urbano de Hernani (Hernaniko hiribusa) 0.0MB paradas=27 rutas=2 shape_pts=5403 t=265s
+[163/169] Urbano de Oñati (Oñatiko herribusa) 0.0MB paradas=29 rutas=5 shape_pts=101 t=265s
+[164/169] Urbano de Tolosa 0.1MB paradas=26 rutas=1 shape_pts=7571 t=266s
+[165/169] VAC-124. Huesca-Lleida con hijuelas 0.1MB paradas=57 rutas=9 shape_pts=19834 t=267s
+[166/169] VAC-231. Madrid, Piedrabuena (Ciudad Real) y  0.0MB paradas=84 rutas=32 shape_pts=0 t=267s
+[167/169] VAC-232. Madrid, Málaga y Algeciras (Cádiz) 0.0MB paradas=14 rutas=3 shape_pts=0 t=268s
+[168/169] VAC-245. Huesca-Barcelona 0.0MB paradas=7 rutas=2 shape_pts=4814 t=268s
+[169/169] Viagón Autocares 0.0MB paradas=62 rutas=11 shape_pts=0 t=268s
+FIN

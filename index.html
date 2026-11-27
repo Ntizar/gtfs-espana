@@ -158,7 +158,8 @@ const qi = document.getElementById("q"), res = document.getElementById("res");
 qi.addEventListener("focus", async () => {
   if (idx) return;
   qi.placeholder = "cargando índice…";
-  try { idx = await (await fetch("busqueda.json")).json(); qi.placeholder = "Buscar parada o ciudad…"; }
+  try { idx = await (await fetch("busqueda.json")).json(); qi.placeholder = "Buscar parada o ciudad…";
+        if (qi.value.trim().length >= 2) qi.dispatchEvent(new Event("input")); }
   catch { qi.placeholder = "índice no disponible"; }
 });
 qi.addEventListener("input", () => {

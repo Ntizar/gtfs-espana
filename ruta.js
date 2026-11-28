@@ -604,6 +604,26 @@
     });
   }
 
+  // Punto de entrada para el chat: fija origen o destino y calcula si ya estan los dos.
+  window.__rutaPunto = (lat, lon, nombre, rol) => {
+    if (!activo) {
+      activo = true;
+      window.__modoRuta = true;
+      const pel = document.getElementById("panel-ruta");
+      if (pel) pel.style.display = "block";
+      const b = document.getElementById("btn-ruta");
+      if (b) b.classList.add("on");
+    }
+    const p = { lat: lat, lon: lon, nombre: nombre || (lat.toFixed(5) + ", " + lon.toFixed(5)) };
+    if (rol === "B") B = p;
+    else if (rol === "A") A = p;
+    else if (!A) A = p; else B = p;
+    pintarPanel();
+    pintarMarcas();
+    if (A && B) calcular();
+    return { a: !!A, b: !!B };
+  };
+
   window.__dbg = {
     cerca: (lat, lon, r) => cercaDe(redActual, lat, lon, r || RADIO),
     red: () => redActual,

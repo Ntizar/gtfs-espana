@@ -154,10 +154,12 @@ map.addLayer({ id: "aeropuertos", type: "circle", source: "aereo", "source-layer
   filter: ["==", ["geometry-type"], "Point"],
   paint: { "circle-radius": 3.6, "circle-color": "#ec4899",
            "circle-stroke-width": 1.2, "circle-stroke-color": "#0b1020" } });
-map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aereo", "source-layer": "aereo",
-  filter: ["==", ["geometry-type"], "Point"],
+// Las propiedades no sobreviven al PMTiles, asi que las etiquetas de aeropuerto van en un
+// GeoJSON aparte de 36 puntos (6 KB): ahi si llega el codigo IATA.
+map.addSource("aeropuertos", { type: "geojson", data: "aeropuertos.geojson" });
+map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aeropuertos",
   layout: { "text-field": ["get", "de"], "text-size": 10, "text-font": ["Noto Sans Regular"],
-            "text-offset": [0, 0.9], "text-anchor": "top" },
+            "text-offset": [0, 0.8], "text-anchor": "top" },
   paint: { "text-color": "#ec4899", "text-halo-color": "#0b1020", "text-halo-width": 1.5 } });
   const capa = (id, color, ancho, opac) => ({
     id, type: "line", source: "lines", "source-layer": "lines",

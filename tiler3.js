@@ -36,7 +36,9 @@ function geom(type, coords, z, tx, ty) {
     }
   }
   pts.push(coords[coords.length - 1]);
-  return { geometry: pts.map(p => f(p[0], p[1])), type: 2 };
+  // vt-pbf exige la geometria ANIDADA por anillos: [[ [x,y], ... ]]. Con la lista plana
+  // codifica todo como (0,0) y la linea desaparece sin dar error.
+  return { geometry: [pts.map(p => f(p[0], p[1]))], type: 2 };
 }
 
 const geo = JSON.parse(fs.readFileSync(path.join(BASE, "aereo.geojson"), "utf8"));

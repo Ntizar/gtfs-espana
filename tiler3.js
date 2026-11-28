@@ -64,7 +64,8 @@ for (let z = ZMIN; z <= ZMAX; z++) {
     const [x, y] = k.split("/").map(Number);
     const obj = { features: feats.map((f, i) => {
       const r = geom(f.geometry.type, f.geometry.coordinates, z, x, y);
-      return { geometry: r.geometry, type: r.type, properties: f.properties, id: i + 1 };
+      const props = Object.assign({}, f.properties, { g: r.type === 1 ? "p" : "l" });
+      return { geometry: r.geometry, type: r.type, properties: props, id: i + 1 };
     }) };
     const buf = vtpbf.fromGeojsonVt({ aereo: obj });
     const dir = path.join(out, String(x));

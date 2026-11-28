@@ -15,12 +15,14 @@ import math
 import os
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-VEL = {0: 20, 900: 20, 1: 32, 2: 55, 3: 14, 4: 26, 7: 18, 200: 60, 704: 20, 715: 18}
+VEL = {0: 20, 900: 20, 1: 32, 2: 55, 3: 14, 4: 26, 7: 18, 200: 60, 704: 20, 715: 18, -1: 700}
 PARADA_S = 40
 CAMINA = 1.35
-MAX_RONDAS = 3
+ANTES_VUELO = 45  # facturacion y embarque
+MAX_RONDAS = 5
 RADIO = 900
 PIE_M = 200
+AEREO = "920"
 
 
 def hav(a, b, c, d):
@@ -94,6 +96,7 @@ class Planificador:
                 nodo = (cid, sid)
                 self.idx.append((nodo, nom, lat, lon))
                 self.celda[(int(lat / 0.003), int(lon / 0.003))].append((nodo, nom, lat, lon))
+        self.aeropuertos = [(la, lo) for nodo, _, la, lo in self.idx if nodo[0] == AEREO]
         self.cache = {}
 
     def red(self, cid):
@@ -119,7 +122,19 @@ class Planificador:
         return out
 
     def vecinos_pie(self, nodo, lat, lon):
-        return [(d, n, nom) for d, n, nom, _, _ in self.cerca(lat, lon, PIE_M) if n != nodo]
+        """Transbordo andando. Los aeropuertos del feed aereo quedan lejos de la parada de
+        bus, asi que para ellos el radio es de 1,2 km; en ciudad sigue siendo 200 m."""
+        aereo = nodo[0] == AEREO
+        # si hay un aeropuerto a menos de 3 km, el radio crece para poder enlazar con el
+        cerca_de_aeropuerto = aereo or any(
+            hav(lat, lon, a, b) < 3000 for a, b in self.aeropuertos)
+        out = []
+        for d, n, nom, la, lo in self.cerca(lat, lon, 2500 if cerca_de_aeropuerto else PIE_M):
+            if n == nodo:
+                continue
+            if aereo or n[0] == AEREO or d <= PIE_M:
+                out.append((d, n, nom))
+        return out
 
     def plan(self, origen, destino, hora, dia=0):
         t0 = hmm(hora)
@@ -158,7 +173,7 @@ class Planificador:
                 t_mejor, i_mejor, nodo_mejor, modo, iv, fin_h = v[0]
                 red = self.red(cid)
                 rec = red.por_sh.get(sh) or []
-                salida = t_mejor + max(2, (iv or 15) / 2)
+                salida = t_mejor + max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)
                 if salida > fin_h:
                     continue
                 for j, stop in enumerate(rec):
@@ -169,7 +184,7 @@ class Planificador:
                     if llegada < mejor.get(q, 9e9) - 0.01:
                         mejor[q] = llegada
                         padre[q] = ("linea", sh, (nodo_mejor, salida, modo),
-                                    max(2, (iv or 15) / 2), None)
+                                    max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0), None)
                         siguiente[q] = llegada
 
             # transbordo andando entre redes distintas
@@ -190,8 +205,9 @@ class Planificador:
 
             if not siguiente:
                 break
-            frontera = dict(sorted(siguiente.items(), key=lambda kv: kv[1])[:40000])
+            frontera = dict(sorted(siguiente.items(), key=lambda kv: kv[1])[:200000])
 
+        self.mejor = mejor
         # reconstruir las mejores llegadas al destino
         res = []
         for nodo, (nom_d, la, lo) in D.items():

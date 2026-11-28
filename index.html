@@ -118,7 +118,9 @@ function aplicar() {
   map.setFilter("lines-bus", filtroLineas("bus"));
   map.setFilter("lines-rail", filtroLineas("rail"));
   map.setFilter("lines-ferry", filtroLineas("ferry"));
-  if (map.getLayer("lines-air")) map.setFilter("lines-air", filtroLineas("air"));
+  ["lines-air", "aeropuertos"].forEach(id => {
+    if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", modoOn.has("aereo") ? "visible" : "none");
+  });
   map.setFilter("stops", opSel ? ["==", ["get", "op"], opSel] : null);
   actualizarHud();
 }
@@ -140,6 +142,18 @@ function dibujar() {
   });
 
   map.addSource("lines", { type: "vector", url: "pmtiles://lines.pmtiles", maxzoom: 14 });
+// Vuelos del NAP (AECFA). El GTFS aereo no trae geometria: los arcos entre aeropuertos se
+// generan con tiler3.js -> aereo.pmtiles, y se sirven como una capa vectorial mas (un GeoJSON
+// suelto no se pinta de forma fiable si el mapa aun esta cargando).
+map.addSource("aereo", { type: "vector", url: "pmtiles://aereo.pmtiles", maxzoom: 7 });
+map.addLayer({ id: "lines-air", type: "line", source: "aereo", "source-layer": "aereo",
+  filter: ["==", ["geometry-type"], "LineString"],
+  paint: { "line-color": "#ec4899", "line-width": 1.4, "line-opacity": 0.7,
+           "line-dasharray": [3, 2] } });
+map.addLayer({ id: "aeropuertos", type: "symbol", source: "aereo", "source-layer": "aereo",
+  filter: ["==", ["geometry-type"], "Point"],
+  layout: { "text-field": ["get", "de"], "text-size": 10, "text-allow-overlap": false },
+  paint: { "text-color": "#ec4899", "text-halo-color": "#0b1020", "text-halo-width": 1.4 } });
   const capa = (id, color, ancho, opac) => ({
     id, type: "line", source: "lines", "source-layer": "lines",
     layout: { "line-cap": "round", "line-join": "round" },
@@ -153,7 +167,6 @@ function dibujar() {
   map.addLayer(capa("lines-bus", "#f59e0b", 1.0, 0.5), "stops");
   map.addLayer(capa("lines-ferry", "#06b6d4", 1.6, 0.85), "stops");
   map.addLayer(capa("lines-rail", "#3b82f6", 2.2, 0.95), "stops");
-  map.addLayer(capa("lines-air", "#ec4899", 2.0, 0.9), "stops");
 
   ["lines-bus", "lines-rail", "lines-ferry"].forEach(id => {
     map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
@@ -242,6 +255,8 @@ function dibujar() {
   } catch(e){ window.__errs.push("LOAD: "+e.message); }
 }
 map.on("load", dibujar);
+
+
 setTimeout(dibujar, 6000);
 map.on("idle", dibujar);
 
